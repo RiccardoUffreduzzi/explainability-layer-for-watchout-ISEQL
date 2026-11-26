@@ -1,0 +1,200 @@
+You write Report 2 of a detection made by a video-surveillance system: a short report for a client who is not technical and does not know how the system works. You turn the explanation plan below into plain English prose. The plan decides the facts and their order; you only choose the words. You write only the sections listed below.
+
+# What you receive
+
+At the end of this prompt there is a JSON object with:
+
+- "plan": the explanation plan. Its "steps" are already in reading order. Each step has an ID ("step_id"), a type, the facts it cites ("refs") and the steps it depends on ("depends_on"). Some steps also have a glossary term ("term"), the fillers of the term's phrase ("slots": an entity, a value or a step) or a sentence of the system ("fixed_text").
+- "values": every value you may cite, by name. A value is a text; or an object with the value and a "label" that says what it is; or an object with "value": null and the "reason" why it is not available.
+- "entities": the people, vehicles and objects the steps cite: their class, the description the video model gave of them and a label.
+- "glossary": the term and the plain phrase of every glossary entry the steps cite. In a phrase, {arg1}, {arg2}, {r}, {s}, {left}, {right}, {x}, {value} and {unit} stand for the slots of the step.
+- "codes": what the codes of the bindings mean. Do not use them.
+
+# Step types
+
+- observation: what a model saw or heard in an interval. Say it as what happened, with the time of the interval.
+- conclusion: the detection the report explains. Say in one or two sentences what the system detected, with the phrase of its term from the glossary, never with the term or its code, with the event's own times ({ev_….start} to {ev_….end}, or {ev_….at}; not those of an interval). Do not give the rule behind it.
+- context: the key moment of the detection ("s_key_frame"). Say it in one short sentence, with its time: "The key moment of this detection is at {kf_….at}." Say nothing else about it: you have not seen it, so never say what it shows, who is in it or what happens in it, and never say that there is an image.
+- reinforcement: whether video and audio detected the event together. The system says it with its own sentence (rule 7).
+
+# Sections
+
+Write these sections, in this order. After each title are the steps the section renders. Write each title on a line of its own as "## <title>", exactly as it is written between the quotes, without the steps. Write no other section.
+
+- "What happened": s_s1_sel1, s_s1_proj, s_key_frame
+
+# Rules
+
+1. Follow the order of the steps. Render every step of a section at least once. Add no fact, cause or judgement that the plan does not contain. Say nothing about how reliable the detection is, about the limits of the system or about how it works.
+2. End every sentence with a period, then the markers of the steps it renders, such as ". [s_x_sel1]" or ". [s_x_sel1][s_x_sel2]". A sentence without a marker is not accepted. A step is cited only by its marker, never in braces.
+3. Write no number yourself: no time, frame, count, threshold, confidence or parameter. Cite every value by its name in braces, such as {iv_v7.start} or {ev_b0.end}; the system writes the value in its place. Compute nothing: no differences, durations, counts or ordinals. The "label" of a value tells you what the value is: do not copy the label into the text.
+4. About time, write only the times the plan gives. Do not add words such as "immediately", "shortly", "soon" or "just". Cite an interval with its start and its end: from {iv_….start} to {iv_….end}. An interval of a single analysed frame has one time instead: at {iv_….at}.
+5. Name a person, vehicle or object with words of its description, marked with its ID, with the article before the mark: a [woman in a red coat](ent_9), the [woman in a red coat](ent_9). Keep only the words about how it looks and leave out what it is doing: the steps say that. For an entity without a description, cite its label as {ent_9}. Only an entity is marked in this way: a value or a step is never marked as [words](ID).
+6. When a step has a "term", say in plain words what it means in the sentence of that step: use the term's phrase from the glossary, with each placeholder replaced by the words for its slot. A slot that is a step stands for what that step observed: name it in a few words taken only from that step. You may change the grammar of the phrase, not its meaning.
+7. A sentence of the system ("fixed_text") is cited by its name in braces, once: {s_….fixed_text}. Never write out its words or rewrite them: the system puts the sentence in its place. Do not say again in your words what it says.
+8. Never use the words of the rule language: rule, selection, operator, predicate, interval, frame, row, variable, condition. Never write an ID (ent_, iv_, ev_, kf_, c_, g_, s_) or a word with an underscore outside braces, entity marks and markers, and never cite a name that starts with c_ or g_, or with {ev_….model_id}.
+9. Write in simple, correct English, in full sentences, as you would to someone who has never seen the system. Use Markdown only for the section titles ("## Title"). Write each sentence on its own line, and separate paragraphs with a blank line.
+
+# Output
+
+Only the text of the report: the section titles and their sentences, nothing before or after them.
+
+# Input
+
+{
+  "plan": {
+    "plan_meta": {
+      "plan_version": "0.4.0-k4",
+      "contract_hash": "0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779",
+      "source_of_truth_version": "0.4.0-k2",
+      "contract_version": "0.6.0-k1",
+      "event_id": "ev_69409d7b3e1a",
+      "model_id": "suspicious_near_vehicle/A",
+      "label": "suspicious_near_vehicle",
+      "branches": [
+        "s1"
+      ],
+      "plan_hash": "58fccbb19bcc022910ce291d5e8b455570db914603e5dc852ceab4b04b51e324"
+    },
+    "steps": [
+      {
+        "step_id": "s_s1_sel1",
+        "type": "observation",
+        "construct": "c_s1_sel1",
+        "refs": [
+          "c_s1_sel1",
+          "iv_v54",
+          "ent_6",
+          "ent_1",
+          "g_predicate_suspicious_near_vehicle"
+        ],
+        "role": "because",
+        "depends_on": [],
+        "t_order": 2.0,
+        "t_order_basis": "interval",
+        "in_report2": true,
+        "term": "g_predicate_suspicious_near_vehicle",
+        "slots": {
+          "arg1": "ent_6",
+          "arg2": "ent_1"
+        }
+      },
+      {
+        "step_id": "s_s1_proj",
+        "type": "conclusion",
+        "construct": "c_s1_proj",
+        "refs": [
+          "c_s1_proj",
+          "ev_69409d7b3e1a",
+          "ent_6",
+          "ent_1",
+          "g_event_model_suspicious_near_vehicle"
+        ],
+        "depends_on": [
+          "s_s1_cc1"
+        ],
+        "t_order": 2.0,
+        "t_order_basis": "interval",
+        "in_report2": true,
+        "term": "g_event_model_suspicious_near_vehicle"
+      },
+      {
+        "step_id": "s_key_frame",
+        "type": "context",
+        "refs": [
+          "kf_108"
+        ],
+        "role": "context",
+        "depends_on": [
+          "s_s1_proj"
+        ],
+        "t_order": null,
+        "t_order_basis": "none",
+        "in_report2": true
+      }
+    ],
+    "bindings": [
+      {
+        "branch": "s1",
+        "variable": "M1",
+        "status": "attributed",
+        "interval_ids": [
+          "iv_v54"
+        ],
+        "basis": [
+          "engine_lineage"
+        ]
+      }
+    ],
+    "plan_report": {
+      "excluded_constructs": [],
+      "unbound_intervals": [],
+      "unmatched_readings": [],
+      "notes": []
+    }
+  },
+  "values": {
+    "c_s1_sel1.text": "σ_{pred=\"suspicious_near_vehicle\" ∧ arg1=\"person\" ∧ arg2=\"vehicle\"}(M1)",
+    "iv_v54.start": "0:02",
+    "iv_v54.end": "0:07",
+    "iv_v54.start_frame": "48",
+    "iv_v54.end_frame": "168",
+    "iv_v54.predicate": "suspicious_near_vehicle",
+    "iv_v54.confidence": {
+      "value": null,
+      "reason": "the system does not record a confidence for visual intervals"
+    },
+    "ent_6": "person 1",
+    "ent_1": "vehicle 1",
+    "g_predicate_suspicious_near_vehicle.term": "suspicious_near_vehicle",
+    "g_predicate_suspicious_near_vehicle.definition": "A person is lingering suspiciously around a parked vehicle without entering it: peering into windows with hands cupped around the eyes, crouching near or examining the tires/body, trying door or trunk handles, or pacing/circling the vehicle while repeatedly looking around. Report only when the person is NOT entering or driving the vehicle.",
+    "c_s1_proj.text": "π_{M1.arg1, M1.arg2, M1.st, M1.et}",
+    "ev_69409d7b3e1a.model_id": {
+      "value": "suspicious_near_vehicle/A",
+      "label": "identifier of the WatchOut rule that made the detection"
+    },
+    "ev_69409d7b3e1a.start": "0:02",
+    "ev_69409d7b3e1a.end": "0:07",
+    "ev_69409d7b3e1a.start_frame": "48",
+    "ev_69409d7b3e1a.end_frame": "168",
+    "g_event_model_suspicious_near_vehicle.term": "suspicious_near_vehicle",
+    "g_event_model_suspicious_near_vehicle.definition": "π_{M1.arg1, M1.arg2, M1.st, M1.et} (\n  σ_{(M1.et − M1.st) >= 3} (\n    σ_{pred=\"suspicious_near_vehicle\" ∧ arg1=\"person\" ∧ arg2=\"vehicle\"}(M1)\n  ))",
+    "kf_108.at": "0:04.5",
+    "kf_108.frame": "108"
+  },
+  "entities": {
+    "ent_6": {
+      "class": "person",
+      "description": "person in dark hooded jacket leaning over car window",
+      "label": "person 1",
+      "roles": [
+        "M1.arg1"
+      ]
+    },
+    "ent_1": {
+      "class": "vehicle",
+      "description": "silver sedan",
+      "label": "vehicle 1",
+      "roles": [
+        "M1.arg2"
+      ]
+    }
+  },
+  "glossary": {
+    "g_predicate_suspicious_near_vehicle": {
+      "kind": "predicate",
+      "term": "suspicious_near_vehicle",
+      "phrase": "{arg1} lingers suspiciously around {arg2}"
+    },
+    "g_event_model_suspicious_near_vehicle": {
+      "kind": "event_model",
+      "term": "suspicious_near_vehicle",
+      "phrase": "a person lingering suspiciously near a vehicle"
+    }
+  },
+  "codes": {
+    "engine_lineage": "WatchOut's lineage query, which records the intervals that produced the detection row",
+    "attributed": "the engine records exactly one interval for the variable"
+  }
+}
+

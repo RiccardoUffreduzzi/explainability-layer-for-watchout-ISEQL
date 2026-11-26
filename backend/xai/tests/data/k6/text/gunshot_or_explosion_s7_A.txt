@@ -1,0 +1,5 @@
+## What happened
+
+From {iv_v11.start} to {iv_v11.end}, an explosion is visible at the [silver SUV](ent_4). [s_s1_sel1]
+The system detected a gunshot or an explosion, from {ev_b04365241841.start} to {ev_b04365241841.end}. [s_s1_proj]
+The key moment of this detection is at {kf_180.at}. [s_key_frame]

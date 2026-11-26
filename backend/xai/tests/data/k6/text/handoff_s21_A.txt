@@ -1,0 +1,6 @@
+## What happened
+
+From {iv_v59.start} to {iv_v59.end}, a [man in a dark blue hoodie](ent_3) carries a [cardboard box](ent_4). [s_s1_sel1]
+From {iv_v60.start} to {iv_v60.end}, a [man in a grey jacket and dark trousers](ent_5) carries the [cardboard box](ent_4). [s_s1_sel2]
+The system detected an object passing from one person to another, from {ev_beffcb6f2a6e.start} to {ev_beffcb6f2a6e.end}. [s_s1_proj]
+The key moment of this detection is at {kf_108.at}. [s_key_frame]

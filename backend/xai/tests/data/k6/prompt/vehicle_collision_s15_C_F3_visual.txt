@@ -1,0 +1,246 @@
+You write Report 2 of a detection made by a video-surveillance system: a short report for a client who is not technical and does not know how the system works. You turn the explanation plan below into plain English prose. The plan decides the facts and their order; you only choose the words. You write only the sections listed below.
+
+# What you receive
+
+At the end of this prompt there is a JSON object with:
+
+- "plan": the explanation plan. Its "steps" are already in reading order. Each step has an ID ("step_id"), a type, the facts it cites ("refs") and the steps it depends on ("depends_on"). Some steps also have a glossary term ("term"), the fillers of the term's phrase ("slots": an entity, a value or a step) or a sentence of the system ("fixed_text").
+- "values": every value you may cite, by name. A value is a text; or an object with the value and a "label" that says what it is; or an object with "value": null and the "reason" why it is not available.
+- "entities": the people, vehicles and objects the steps cite: their class, the description the video model gave of them and a label.
+- "glossary": the term and the plain phrase of every glossary entry the steps cite. In a phrase, {arg1}, {arg2}, {r}, {s}, {left}, {right}, {x}, {value} and {unit} stand for the slots of the step.
+- "codes": what the codes of the bindings mean. Do not use them.
+
+# Step types
+
+- observation: what a model saw or heard in an interval. Say it as what happened, with the time of the interval.
+- conclusion: the detection the report explains. Say in one or two sentences what the system detected, with the phrase of its term from the glossary, never with the term or its code, with the event's own times ({ev_….start} to {ev_….end}, or {ev_….at}; not those of an interval). Do not give the rule behind it.
+- context: the key moment of the detection ("s_key_frame"). Say it in one short sentence, with its time: "The key moment of this detection is at {kf_….at}." Say nothing else about it: you have not seen it, so never say what it shows, who is in it or what happens in it, and never say that there is an image.
+- reinforcement: whether video and audio detected the event together. The system says it with its own sentence (rule 7).
+
+# Sections
+
+Write these sections, in this order. After each title are the steps the section renders. Write each title on a line of its own as "## <title>", exactly as it is written between the quotes, without the steps. Write no other section.
+
+- "What happened": s_right_sel1, s_right_proj, s_key_frame
+- "Video and audio": s_reinforcement
+
+# Rules
+
+1. Follow the order of the steps. Render every step of a section at least once. Add no fact, cause or judgement that the plan does not contain. Say nothing about how reliable the detection is, about the limits of the system or about how it works.
+2. End every sentence with a period, then the markers of the steps it renders, such as ". [s_x_sel1]" or ". [s_x_sel1][s_x_sel2]". A sentence without a marker is not accepted. A step is cited only by its marker, never in braces.
+3. Write no number yourself: no time, frame, count, threshold, confidence or parameter. Cite every value by its name in braces, such as {iv_v7.start} or {ev_b0.end}; the system writes the value in its place. Compute nothing: no differences, durations, counts or ordinals. The "label" of a value tells you what the value is: do not copy the label into the text.
+4. About time, write only the times the plan gives. Do not add words such as "immediately", "shortly", "soon" or "just". Cite an interval with its start and its end: from {iv_….start} to {iv_….end}. An interval of a single analysed frame has one time instead: at {iv_….at}.
+5. Name a person, vehicle or object with words of its description, marked with its ID, with the article before the mark: a [woman in a red coat](ent_9), the [woman in a red coat](ent_9). Keep only the words about how it looks and leave out what it is doing: the steps say that. For an entity without a description, cite its label as {ent_9}. Only an entity is marked in this way: a value or a step is never marked as [words](ID).
+6. When a step has a "term", say in plain words what it means in the sentence of that step: use the term's phrase from the glossary, with each placeholder replaced by the words for its slot. A slot that is a step stands for what that step observed: name it in a few words taken only from that step. You may change the grammar of the phrase, not its meaning.
+7. A sentence of the system ("fixed_text") is cited by its name in braces, once: {s_….fixed_text}. Never write out its words or rewrite them: the system puts the sentence in its place. Do not say again in your words what it says.
+8. Never use the words of the rule language: rule, selection, operator, predicate, interval, frame, row, variable, condition. Never write an ID (ent_, iv_, ev_, kf_, c_, g_, s_) or a word with an underscore outside braces, entity marks and markers, and never cite a name that starts with c_ or g_, or with {ev_….model_id}.
+9. Write in simple, correct English, in full sentences, as you would to someone who has never seen the system. Use Markdown only for the section titles ("## Title"). Write each sentence on its own line, and separate paragraphs with a blank line.
+
+# Output
+
+Only the text of the report: the section titles and their sentences, nothing before or after them.
+
+# Input
+
+{
+  "plan": {
+    "plan_meta": {
+      "plan_version": "0.4.0-k4",
+      "contract_hash": "e07ee5290270f841d1bad1bf6c712349e45c4f2d5e2dac5217bf0e620a61ea94",
+      "source_of_truth_version": "0.4.0-k2",
+      "contract_version": "0.6.0-k1",
+      "event_id": "ev_f61f6c2d9945",
+      "model_id": "vehicle_collision/C",
+      "label": "vehicle_collision",
+      "branches": [
+        "right"
+      ],
+      "plan_hash": "50c54cd95b779cc9cae9f409cea0ce9258e1457ef7b1096a76d7ab97c676e886"
+    },
+    "steps": [
+      {
+        "step_id": "s_right_sel1",
+        "type": "observation",
+        "construct": "c_right_sel1",
+        "refs": [
+          "c_right_sel1",
+          "iv_v48",
+          "ent_12",
+          "g_predicate_vehicle_collision"
+        ],
+        "role": "because",
+        "depends_on": [],
+        "t_order": 6.0,
+        "t_order_basis": "interval",
+        "in_report2": true,
+        "term": "g_predicate_vehicle_collision",
+        "slots": {
+          "arg1": "ent_12"
+        }
+      },
+      {
+        "step_id": "s_right_proj",
+        "type": "conclusion",
+        "construct": "c_right_proj",
+        "refs": [
+          "c_right_proj",
+          "ev_f61f6c2d9945",
+          "ent_12",
+          "g_event_model_vehicle_collision"
+        ],
+        "depends_on": [
+          "s_right_sel1"
+        ],
+        "t_order": 6.0,
+        "t_order_basis": "interval",
+        "in_report2": true,
+        "term": "g_event_model_vehicle_collision"
+      },
+      {
+        "step_id": "s_key_frame",
+        "type": "context",
+        "refs": [
+          "kf_216"
+        ],
+        "role": "context",
+        "depends_on": [
+          "s_right_proj"
+        ],
+        "t_order": null,
+        "t_order_basis": "none",
+        "in_report2": true
+      },
+      {
+        "step_id": "s_reinforcement",
+        "type": "reinforcement",
+        "refs": [
+          "ev_f61f6c2d9945",
+          "#/event/modality_detections/0",
+          "#/event/modality_detections/1",
+          "#/event/modality_detections/2",
+          "#/event/modality_detections/3"
+        ],
+        "role": "context",
+        "depends_on": [
+          "s_right_proj"
+        ],
+        "t_order": 6.0,
+        "t_order_basis": "interval",
+        "in_report2": true,
+        "fixed_text": "The event was detected by both video and audio, in the same time interval."
+      }
+    ],
+    "bindings": [
+      {
+        "branch": "right",
+        "variable": "M1",
+        "status": "attributed",
+        "interval_ids": [
+          "iv_v48"
+        ],
+        "basis": [
+          "engine_lineage"
+        ]
+      }
+    ],
+    "plan_report": {
+      "excluded_constructs": [
+        {
+          "constraint_id": "c_set1",
+          "reason": "set_operation"
+        },
+        {
+          "constraint_id": "c_left_proj",
+          "reason": "other_branch"
+        },
+        {
+          "constraint_id": "c_left_op1",
+          "reason": "other_branch"
+        },
+        {
+          "constraint_id": "c_left_sel1",
+          "reason": "other_branch"
+        },
+        {
+          "constraint_id": "c_left_sel2",
+          "reason": "other_branch"
+        }
+      ],
+      "unbound_intervals": [],
+      "unmatched_readings": [],
+      "notes": []
+    }
+  },
+  "values": {
+    "c_right_sel1.text": "σ_{pred=\"vehicle_collision\" ∧ arg1=\"vehicle\"}(M1)",
+    "iv_v48.start": "0:06",
+    "iv_v48.end": "0:10",
+    "iv_v48.start_frame": "144",
+    "iv_v48.end_frame": "240",
+    "iv_v48.predicate": "vehicle_collision",
+    "iv_v48.confidence": {
+      "value": null,
+      "reason": "the system does not record a confidence for visual intervals"
+    },
+    "ent_12": "vehicle 1",
+    "g_predicate_vehicle_collision.term": "vehicle_collision",
+    "g_predicate_vehicle_collision.definition": "A vehicle has visible collision damage: broken windshield, dented hood or doors, deployed airbags, smoke from the hood, or another object embedded in the vehicle.",
+    "c_right_proj.text": "π_{M1.arg1, M1.st, M1.et}",
+    "ev_f61f6c2d9945.model_id": {
+      "value": "vehicle_collision/C",
+      "label": "identifier of the WatchOut rule that made the detection"
+    },
+    "ev_f61f6c2d9945.start": "0:06",
+    "ev_f61f6c2d9945.end": "0:10",
+    "ev_f61f6c2d9945.start_frame": "144",
+    "ev_f61f6c2d9945.end_frame": "240",
+    "g_event_model_vehicle_collision.term": "vehicle_collision",
+    "g_event_model_vehicle_collision.definition": "π_{M1.st, M1.et, M2.st, M2.et} (\n  σ_{(pred=\"horn\") ∨ (pred=\"skidding\")}(M1)\n  SP(δ:∞; ζ:<=, ρ:0)\n  σ_{(pred=\"impact\") ∨ (pred=\"glass_breaking\")}(M2)\n)\n∪\nπ_{M1.arg1, M1.st, M1.et} (\n  σ_{pred=\"vehicle_collision\" ∧ arg1=\"vehicle\"}(M1)\n)",
+    "kf_216.at": "0:09",
+    "kf_216.frame": "216",
+    "s_reinforcement.fixed_text": "The event was detected by both video and audio, in the same time interval.",
+    "modality_detections.0.modality": "visual",
+    "modality_detections.0.at": "0:05",
+    "modality_detections.0.frame": "120",
+    "modality_detections.1.modality": "visual",
+    "modality_detections.1.at": "0:05",
+    "modality_detections.1.frame": "120",
+    "modality_detections.2.modality": "visual",
+    "modality_detections.2.start": "0:06",
+    "modality_detections.2.end": "0:10",
+    "modality_detections.2.start_frame": "144",
+    "modality_detections.2.end_frame": "240",
+    "modality_detections.3.modality": "audio",
+    "modality_detections.3.start": "0:00",
+    "modality_detections.3.end": "0:07.5",
+    "modality_detections.3.start_frame": "0",
+    "modality_detections.3.end_frame": "180"
+  },
+  "entities": {
+    "ent_12": {
+      "class": "vehicle",
+      "description": "dark sedan stopped in parking lot aisle with open door",
+      "label": "vehicle 1",
+      "roles": [
+        "M1.arg1"
+      ]
+    }
+  },
+  "glossary": {
+    "g_predicate_vehicle_collision": {
+      "kind": "predicate",
+      "term": "vehicle_collision",
+      "phrase": "{arg1} shows collision damage"
+    },
+    "g_event_model_vehicle_collision": {
+      "kind": "event_model",
+      "term": "vehicle_collision",
+      "phrase": "a vehicle collision"
+    }
+  },
+  "codes": {
+    "engine_lineage": "WatchOut's lineage query, which records the intervals that produced the detection row",
+    "attributed": "the engine records exactly one interval for the variable"
+  }
+}
+

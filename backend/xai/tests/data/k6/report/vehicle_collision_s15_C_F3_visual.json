@@ -1,0 +1,134 @@
+{
+  "report_meta": {
+    "attempts": 1,
+    "contract_hash": "e07ee5290270f841d1bad1bf6c712349e45c4f2d5e2dac5217bf0e620a61ea94",
+    "event_id": "ev_f61f6c2d9945",
+    "key_frame_images": true,
+    "label": "vehicle_collision",
+    "llm": {
+      "model": "scripted",
+      "provider": "test",
+      "seed": null,
+      "temperature": 0.0
+    },
+    "model_id": "vehicle_collision/C",
+    "plan_hash": "50c54cd95b779cc9cae9f409cea0ce9258e1457ef7b1096a76d7ab97c676e886",
+    "prompt_version": "report2@5dfae940033a",
+    "report": 2,
+    "report_version": "0.3.0-k5",
+    "sentences_version": "report2@7a555b2cd685",
+    "verification": "not_run"
+  },
+  "sections": [
+    {
+      "figure": {
+        "caption": "The moment the system picked, at 0:09.",
+        "file": "ev_f61f6c2d9945.jpg",
+        "frame_index": 216,
+        "keyframe_id": "kf_216",
+        "ref": "#/event/key_frame",
+        "sha256": "8573fc374162f8a4908220b2d72eeffe1a71bdb027e041c2699cdd51398fa88f",
+        "status": "shown"
+      },
+      "sentences": [
+        {
+          "block": 0,
+          "entities": [
+            {
+              "entity_id": "ent_12",
+              "text": "dark sedan"
+            }
+          ],
+          "list_item": false,
+          "llm_text": "From {iv_v48.start} to {iv_v48.end}, the [dark sedan](ent_12) shows collision damage. [s_right_sel1]",
+          "step_ids": [
+            "s_right_sel1"
+          ],
+          "text": "From 0:06 to 0:10, the dark sedan shows collision damage.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "iv_v48.start",
+              "ref": "#/intervals/0/anchor/start_s",
+              "text": "0:06"
+            },
+            {
+              "form": "plain",
+              "name": "iv_v48.end",
+              "ref": "#/intervals/0/anchor/end_s",
+              "text": "0:10"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The system detected a vehicle collision, from {ev_f61f6c2d9945.start} to {ev_f61f6c2d9945.end}. [s_right_proj]",
+          "step_ids": [
+            "s_right_proj"
+          ],
+          "text": "The system detected a vehicle collision, from 0:06 to 0:10.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "ev_f61f6c2d9945.start",
+              "ref": "#/event/interval/start_s",
+              "text": "0:06"
+            },
+            {
+              "form": "plain",
+              "name": "ev_f61f6c2d9945.end",
+              "ref": "#/event/interval/end_s",
+              "text": "0:10"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The key moment of this detection is at {kf_216.at}. [s_key_frame]",
+          "step_ids": [
+            "s_key_frame"
+          ],
+          "text": "The key moment of this detection is at 0:09.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "kf_216.at",
+              "ref": "#/event/key_frame/t_s",
+              "text": "0:09"
+            }
+          ]
+        }
+      ],
+      "title": "What happened",
+      "written_by": "llm"
+    },
+    {
+      "sentences": [
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "{s_reinforcement.fixed_text} [s_reinforcement]",
+          "step_ids": [
+            "s_reinforcement"
+          ],
+          "text": "The event was detected by both video and audio, in the same time interval.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "s_reinforcement.fixed_text",
+              "ref": "#/event/reinforcement/sentence",
+              "text": "The event was detected by both video and audio, in the same time interval."
+            }
+          ]
+        }
+      ],
+      "title": "Video and audio",
+      "written_by": "llm"
+    }
+  ]
+}

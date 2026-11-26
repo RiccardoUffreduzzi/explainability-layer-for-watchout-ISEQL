@@ -1,0 +1,5 @@
+## What happened
+
+From {iv_v54.start} to {iv_v54.end}, a [person in a dark hooded jacket](ent_6) lingers suspiciously around a [silver sedan](ent_1). [s_s1_sel1]
+The system detected a person lingering suspiciously near a vehicle, from {ev_69409d7b3e1a.start} to {ev_69409d7b3e1a.end}. [s_s1_proj]
+The key moment of this detection is at {kf_108.at}. [s_key_frame]

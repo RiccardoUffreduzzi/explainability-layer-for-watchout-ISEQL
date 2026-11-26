@@ -1,0 +1,10 @@
+## What happened
+
+From {iv_a21.start} to {iv_a21.end}, the system heard the sound of a horn. [s_s1_sel1]
+From {iv_a22.start} to {iv_a22.end}, it heard the sound of glass breaking. [s_s1_sel2]
+The system detected a vehicle collision, from {ev_cb96ebb2235a.start} to {ev_cb96ebb2235a.end}. [s_s1_proj]
+The key moment of this detection is at {kf_90.at}. [s_key_frame]
+
+## Video and audio
+
+{s_reinforcement.fixed_text} [s_reinforcement]

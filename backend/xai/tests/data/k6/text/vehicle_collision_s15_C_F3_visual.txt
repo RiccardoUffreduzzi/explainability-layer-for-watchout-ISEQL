@@ -1,0 +1,9 @@
+## What happened
+
+From {iv_v48.start} to {iv_v48.end}, the [dark sedan](ent_12) shows collision damage. [s_right_sel1]
+The system detected a vehicle collision, from {ev_f61f6c2d9945.start} to {ev_f61f6c2d9945.end}. [s_right_proj]
+The key moment of this detection is at {kf_216.at}. [s_key_frame]
+
+## Video and audio
+
+{s_reinforcement.fixed_text} [s_reinforcement]

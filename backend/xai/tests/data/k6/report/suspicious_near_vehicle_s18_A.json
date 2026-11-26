@@ -1,0 +1,114 @@
+{
+  "report_meta": {
+    "attempts": 1,
+    "contract_hash": "0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779",
+    "event_id": "ev_69409d7b3e1a",
+    "key_frame_images": true,
+    "label": "suspicious_near_vehicle",
+    "llm": {
+      "model": "scripted",
+      "provider": "test",
+      "seed": null,
+      "temperature": 0.0
+    },
+    "model_id": "suspicious_near_vehicle/A",
+    "plan_hash": "58fccbb19bcc022910ce291d5e8b455570db914603e5dc852ceab4b04b51e324",
+    "prompt_version": "report2@5dfae940033a",
+    "report": 2,
+    "report_version": "0.3.0-k5",
+    "sentences_version": "report2@7a555b2cd685",
+    "verification": "not_run"
+  },
+  "sections": [
+    {
+      "figure": {
+        "caption": "The moment the system picked, at 0:04.5.",
+        "file": "ev_69409d7b3e1a.jpg",
+        "frame_index": 108,
+        "keyframe_id": "kf_108",
+        "ref": "#/event/key_frame",
+        "sha256": "8573fc374162f8a4908220b2d72eeffe1a71bdb027e041c2699cdd51398fa88f",
+        "status": "shown"
+      },
+      "sentences": [
+        {
+          "block": 0,
+          "entities": [
+            {
+              "entity_id": "ent_6",
+              "text": "person in a dark hooded jacket"
+            },
+            {
+              "entity_id": "ent_1",
+              "text": "silver sedan"
+            }
+          ],
+          "list_item": false,
+          "llm_text": "From {iv_v54.start} to {iv_v54.end}, a [person in a dark hooded jacket](ent_6) lingers suspiciously around a [silver sedan](ent_1). [s_s1_sel1]",
+          "step_ids": [
+            "s_s1_sel1"
+          ],
+          "text": "From 0:02 to 0:07, a person in a dark hooded jacket lingers suspiciously around a silver sedan.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "iv_v54.start",
+              "ref": "#/intervals/0/anchor/start_s",
+              "text": "0:02"
+            },
+            {
+              "form": "plain",
+              "name": "iv_v54.end",
+              "ref": "#/intervals/0/anchor/end_s",
+              "text": "0:07"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The system detected a person lingering suspiciously near a vehicle, from {ev_69409d7b3e1a.start} to {ev_69409d7b3e1a.end}. [s_s1_proj]",
+          "step_ids": [
+            "s_s1_proj"
+          ],
+          "text": "The system detected a person lingering suspiciously near a vehicle, from 0:02 to 0:07.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "ev_69409d7b3e1a.start",
+              "ref": "#/event/interval/start_s",
+              "text": "0:02"
+            },
+            {
+              "form": "plain",
+              "name": "ev_69409d7b3e1a.end",
+              "ref": "#/event/interval/end_s",
+              "text": "0:07"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The key moment of this detection is at {kf_108.at}. [s_key_frame]",
+          "step_ids": [
+            "s_key_frame"
+          ],
+          "text": "The key moment of this detection is at 0:04.5.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "kf_108.at",
+              "ref": "#/event/key_frame/t_s",
+              "text": "0:04.5"
+            }
+          ]
+        }
+      ],
+      "title": "What happened",
+      "written_by": "llm"
+    }
+  ]
+}

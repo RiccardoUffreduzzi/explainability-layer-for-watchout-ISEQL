@@ -1,0 +1,5 @@
+## What happened
+
+From {iv_v6.start} to {iv_v6.end}, a [man in a grey hooded sweatshirt](ent_1) and a [man in a dark jacket](ent_2) fight. [s_s1_sel1]
+The system detected a fight, from {ev_d966ffea748d.start} to {ev_d966ffea748d.end}. [s_s1_proj]
+The key moment of this detection is at {kf_60.at}. [s_key_frame]

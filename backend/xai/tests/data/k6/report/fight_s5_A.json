@@ -1,0 +1,114 @@
+{
+  "report_meta": {
+    "attempts": 1,
+    "contract_hash": "3fe58b3a51fe94424f9ec204c25e761fcea279e963be84dd9dd77e4a3b610101",
+    "event_id": "ev_d966ffea748d",
+    "key_frame_images": true,
+    "label": "fight",
+    "llm": {
+      "model": "scripted",
+      "provider": "test",
+      "seed": null,
+      "temperature": 0.0
+    },
+    "model_id": "fight/A",
+    "plan_hash": "8a302e38e590979bb16f64cca6f606399a3f643918240788cb4de95ee0808163",
+    "prompt_version": "report2@5dfae940033a",
+    "report": 2,
+    "report_version": "0.3.0-k5",
+    "sentences_version": "report2@7a555b2cd685",
+    "verification": "not_run"
+  },
+  "sections": [
+    {
+      "figure": {
+        "caption": "The moment the system picked, at 0:02.5.",
+        "file": "ev_d966ffea748d.jpg",
+        "frame_index": 60,
+        "keyframe_id": "kf_60",
+        "ref": "#/event/key_frame",
+        "sha256": "8573fc374162f8a4908220b2d72eeffe1a71bdb027e041c2699cdd51398fa88f",
+        "status": "shown"
+      },
+      "sentences": [
+        {
+          "block": 0,
+          "entities": [
+            {
+              "entity_id": "ent_1",
+              "text": "man in a grey hooded sweatshirt"
+            },
+            {
+              "entity_id": "ent_2",
+              "text": "man in a dark jacket"
+            }
+          ],
+          "list_item": false,
+          "llm_text": "From {iv_v6.start} to {iv_v6.end}, a [man in a grey hooded sweatshirt](ent_1) and a [man in a dark jacket](ent_2) fight. [s_s1_sel1]",
+          "step_ids": [
+            "s_s1_sel1"
+          ],
+          "text": "From 0:00 to 0:05, a man in a grey hooded sweatshirt and a man in a dark jacket fight.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "iv_v6.start",
+              "ref": "#/intervals/0/anchor/start_s",
+              "text": "0:00"
+            },
+            {
+              "form": "plain",
+              "name": "iv_v6.end",
+              "ref": "#/intervals/0/anchor/end_s",
+              "text": "0:05"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The system detected a fight, from {ev_d966ffea748d.start} to {ev_d966ffea748d.end}. [s_s1_proj]",
+          "step_ids": [
+            "s_s1_proj"
+          ],
+          "text": "The system detected a fight, from 0:00 to 0:05.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "ev_d966ffea748d.start",
+              "ref": "#/event/interval/start_s",
+              "text": "0:00"
+            },
+            {
+              "form": "plain",
+              "name": "ev_d966ffea748d.end",
+              "ref": "#/event/interval/end_s",
+              "text": "0:05"
+            }
+          ]
+        },
+        {
+          "block": 0,
+          "entities": [],
+          "list_item": false,
+          "llm_text": "The key moment of this detection is at {kf_60.at}. [s_key_frame]",
+          "step_ids": [
+            "s_key_frame"
+          ],
+          "text": "The key moment of this detection is at 0:02.5.",
+          "values": [
+            {
+              "form": "plain",
+              "name": "kf_60.at",
+              "ref": "#/event/key_frame/t_s",
+              "text": "0:02.5"
+            }
+          ]
+        }
+      ],
+      "title": "What happened",
+      "written_by": "llm"
+    }
+  ]
+}
