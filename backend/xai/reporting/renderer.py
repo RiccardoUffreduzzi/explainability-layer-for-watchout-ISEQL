@@ -155,15 +155,20 @@ def markdown(report: Report) -> str:
                     lines += ["", chunk]
                 previous_item = False
         if section.figure is not None:
-            lines += _figure_markdown(section.figure)
+            lines += _figure_markdown(section.figure, meta.report)
     return "\n".join(lines) + "\n"
 
 
-def _figure_markdown(figure: Figure) -> list[str]:
-    """The image of the key frame, beside the report with its caption"""
+def _figure_markdown(figure: Figure, number: ReportNumber) -> list[str]:
+    """The image of the key frame, beside the report with its caption.
+
+    The text shown when the image cannot be loaded names the frame in Report 1; Report 2, for a
+    reader who does not know the system, says only that it is the key moment.
+    """
     lines = [""]
     if figure.file is not None:
-        lines += [f"![Key frame {figure.frame_index}]({figure.file})", ""]
+        alt = f"Key frame {figure.frame_index}" if number == 1 else "The key moment of this detection"
+        lines += [f"![{alt}]({figure.file})", ""]
     return [*lines, f"*{figure.caption}*"]
 
 

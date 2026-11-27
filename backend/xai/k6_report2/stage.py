@@ -1,4 +1,4 @@
-"""the stage that ``ReportPipeline`` runs on each draft after K4, for Report 2.
+"""The stage that ``ReportPipeline`` runs on each draft after K4, for Report 2.
 
 It is the only module of K6 that knows where the files are. For the draft at
 ``<analysis_id>/<event type>/<ev_id>.json`` it reads K4's plan and K2's source of truth and
@@ -11,18 +11,11 @@ import logging
 from pathlib import Path
 
 from xai.contract.model import ContractDraft
-from xai.pipeline.paths import K4_FOLDER, k2_path, k4_path, stage_path
+from xai.pipeline.paths import K4_FOLDER, k2_path, k4_path, k6_path
 from xai.reporting.files import write_report
 from xai.reporting.writer import ReportWriter
 
 log = logging.getLogger("xai.k6")
-
-K6_FOLDER = "k6"
-
-
-def k6_path(draft_path: Path) -> Path:
-    """Where K6 writes Report 2 of the draft at ``draft_path`` (the JSON file of the report)."""
-    return stage_path(draft_path, K6_FOLDER)
 
 
 class K6Stage:

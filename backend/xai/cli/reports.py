@@ -1,13 +1,15 @@
 """The reports from the command line
 Run from ``backend``, with the key of the provider in the environment (``GOOGLE_API_KEY`` for gemini):
 
-    PYTHONPATH=src python -m xai.cli.reports write --plan <file of K4> [--report 1] [--force]
-    PYTHONPATH=src python -m xai.cli.reports write-all --analysis <id> [--out <folder>] [--report 1] [--force]
+    PYTHONPATH=src python -m xai.cli.reports write --plan <file of K4> [--report 1|2] [--force]
+    PYTHONPATH=src python -m xai.cli.reports write-all --analysis <id> [--out <dir>] [--report 1|2] [--force]
 
-``write`` reads the plan and the source of truth beside it and writes
-``<id>/k5/<event type>/<ev_id>.json``, ``.md`` and ``.trace.json``, and ``.jpg`` with the key
-frame when ``key_frame_images`` is true in ``report_config.yaml``. ``write-all`` does
-it for every plan of ``<out>/<id>/k4/`` in a fixed order.
+``write`` reads the plan and the source of truth beside it and writes the report in
+``<id>/k5/<event type>/<ev_id>.json`` (Report 1, the default) or ``<id>/k6/...`` (``--report 2``),
+with ``.md`` and ``.trace.json``, and ``.jpg`` with the key frame when ``key_frame_images`` is
+true in ``report_config.yaml``. ``write-all`` does it for every plan of ``<out>/<id>/k4/`` in a
+fixed order. Each report reads only the plans of K4 and the sources of truth of K2: Report 2 can
+be written without writing Report 1 again.
 A report already written for the same plan, prompt and model is kept (``--force`` writes
 it again). ``--replay <folder>`` answers with the recorded answers of the traces in the folder,
 without network. ``--model <id>`` uses another model of the same provider, to compare models on
@@ -40,8 +42,7 @@ from xai.cli.common import EXIT_INFRASTRUCTURE, EXIT_INPUT, EXIT_OK, add_out_opt
 from xai.k1_harvester.output import AnalysisFolder
 from xai.k5_report1.profile import REPORT1
 from xai.k6_report2.profile import REPORT2
-from xai.k6_report2.stage import K6_FOLDER
-from xai.pipeline.paths import K2_FOLDER, K4_FOLDER, K5_FOLDER, sibling_path
+from xai.pipeline.paths import K2_FOLDER, K4_FOLDER, K5_FOLDER, K6_FOLDER, sibling_path
 from xai.reporting.catalogue import ReportConfig
 from xai.reporting.failure import ReportFailure
 from xai.reporting.files import write_report

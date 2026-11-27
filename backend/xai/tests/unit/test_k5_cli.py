@@ -164,8 +164,8 @@ def test_with_an_llm_the_pipeline_writes_report_1_after_k4() -> None:
 
     stages = pipeline_cli.report_stages(config, EchoModel())
 
-    assert [stage.name for stage in stages] == ["k2", "k4", "k5"]
-    assert isinstance(stages[-1], K5Stage)
+    assert [stage.name for stage in stages][:3] == ["k2", "k4", "k5"]
+    assert isinstance(stages[2], K5Stage)
 
 
 def test_the_configured_llm_is_unavailable_in_the_tests() -> None:

@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
 def report_stages(
     config: ReportConfig | None = None, llm: LanguageModel | None = None
 ) -> tuple[ReportStage, ...]:
-    """K2 and K4, then K5 when an LLM is configured (S9)."""
+    """K2 and K4, then K5 and K6 when an LLM is configured: K6 reads K4, not K5."""
     if config is None:
         config = load_report_config()
     try:

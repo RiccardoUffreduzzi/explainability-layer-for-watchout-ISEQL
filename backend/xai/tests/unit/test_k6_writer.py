@@ -12,7 +12,17 @@ HANDOFF = "handoff_s21_A"
 AUDIO = "vehicle_collision_s15_C_audio"
 REINFORCEMENT = "The event was detected by both video and audio, in the same time interval."
 """The sentence of K2: it is not written by the LLM, so the check of the words leaves it out."""
-RULE_WORDS = ("rule", "selection", "operator", "predicate", "interval", "frame", "row")
+RULE_WORDS = (
+    "rule",
+    "selection",
+    "operator",
+    "predicate",
+    "interval",
+    "frame",
+    "row",
+    "variable",
+    "condition",
+)
 """Words of the rule language: the text for the client must not use them."""
 
 

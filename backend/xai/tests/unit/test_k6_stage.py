@@ -12,8 +12,8 @@ from xai.k1_harvester.output import AnalysisFolder
 from xai.k2.stage import K2Stage
 from xai.k4_planner.stage import K4Stage
 from xai.k5_report1.stage import K5Stage
-from xai.k6_report2.stage import K6_FOLDER, K6Stage, k6_path
-from xai.pipeline.paths import k2_path, k4_path, k5_path
+from xai.k6_report2.stage import K6Stage
+from xai.pipeline.paths import K6_FOLDER, k2_path, k4_path, k5_path, k6_path
 from xai.pipeline.runner import ReportPipeline, ReportStage
 from xai.reporting.failure import ReportFailure
 from xai.reporting.files import ReportFiles, write_report
