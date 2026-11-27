@@ -1,0 +1,15 @@
+# The sentences the system writes in Report 2. The LLM writes every section of this report, so
+# there are no sentences for steps, bindings, intervals or limits: only the caption of the key
+# frame. <slot> is filled by the system.
+
+steps: {}
+bindings: {}
+intervals: {}
+limits: {}
+
+# the caption of the key frame, under its image at the end of "What happened"; the LLM does not
+# see it
+figure:
+  shown: "The moment the system picked, at <time>."
+  shown_without_time: "The moment the system picked."
+  not_available: "The picture of this moment is not available."

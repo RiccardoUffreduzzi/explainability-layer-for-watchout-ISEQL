@@ -39,6 +39,8 @@ from xai.adapters.watchout.llm import WatchOutLanguageModel
 from xai.cli.common import EXIT_INFRASTRUCTURE, EXIT_INPUT, EXIT_OK, add_out_option, logging_to
 from xai.k1_harvester.output import AnalysisFolder
 from xai.k5_report1.profile import REPORT1
+from xai.k6_report2.profile import REPORT2
+from xai.k6_report2.stage import K6_FOLDER
 from xai.pipeline.paths import K2_FOLDER, K4_FOLDER, K5_FOLDER, sibling_path
 from xai.reporting.catalogue import ReportConfig
 from xai.reporting.failure import ReportFailure
@@ -50,7 +52,7 @@ from xai.reporting.writer import ReportWriter
 EXIT_NO_REPORT = 4
 LLM_CODES = ("LLM_UNAVAILABLE", "TEXT_NOT_RENDERABLE")
 
-PROFILES: dict[int, tuple[ReportProfile, str]] = {1: (REPORT1, K5_FOLDER)}
+PROFILES: dict[int, tuple[ReportProfile, str]] = {1: (REPORT1, K5_FOLDER), 2: (REPORT2, K6_FOLDER)}
 """Report number -> its profile and the folder of its files."""
 
 log = logging.getLogger("xai.cli.reports")

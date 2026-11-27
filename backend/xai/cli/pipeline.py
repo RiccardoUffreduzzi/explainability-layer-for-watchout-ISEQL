@@ -23,6 +23,7 @@ from xai.cli.reports import configured_llm, report_writer
 from xai.k1_harvester.batch import AnalysisHarvester
 from xai.k1_harvester.output import AnalysisFolder
 from xai.k5_report1.stage import K5Stage
+from xai.k6_report2.stage import K6Stage
 from xai.pipeline.runner import REPORT_STAGES, ReportPipeline, ReportStage
 from xai.reporting.catalogue import ReportConfig
 from xai.reporting.ports import LanguageModel, LlmUnavailable
@@ -52,7 +53,11 @@ def report_stages(
     except LlmUnavailable as error:
         log.warning("%s: the pipeline stops at K4 and writes no report", error)
         return REPORT_STAGES
-    return (*REPORT_STAGES, K5Stage(report_writer(1, config, model)))
+    return (
+        *REPORT_STAGES,
+        K5Stage(report_writer(1, config, model)),
+        K6Stage(report_writer(2, config, model)),
+    )
 
 
 def run(args: argparse.Namespace) -> int:
