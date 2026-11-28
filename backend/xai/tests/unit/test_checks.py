@@ -160,9 +160,7 @@ def test_a_parent_that_does_not_exist_is_found(example: dict[str, Any]) -> None:
 
 def test_an_argument_without_its_entity_is_found(example: dict[str, Any]) -> None:
     data = copy.deepcopy(example)
-    data["event"]["arguments"].append(
-        {"role": "M1.arg1", "class": "person", "entity_id": "ent_999", "column": "M1_person"}
-    )
+    data["event"]["arguments"].append({"role": "M1.arg1", "entity_id": "ent_999"})
 
     assert _closure(data) == [f"event.arguments[{len(data['event']['arguments']) - 1}].entity_id"]
 

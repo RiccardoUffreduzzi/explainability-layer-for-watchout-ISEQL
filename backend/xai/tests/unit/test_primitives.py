@@ -9,7 +9,7 @@ from xai.tests.support import from_json_data
 def test_source_ref_stages_include_config_and_code() -> None:
     stages = {s.value for s in Stage}
 
-    assert stages == {"sampling", "vlm", "reid", "Λ", "iad", "audio", "iseql", "keyframes", "config", "code"}
+    assert stages == {"vlm", "reid", "iad", "audio", "iseql", "keyframes", "config", "code"}
 
 
 def test_source_ref_rejects_an_unknown_stage() -> None:

@@ -13,7 +13,6 @@ The pixels are not read here: K5 extracts the frame from ``Analyses.VideoPath``.
 import math
 import re
 from collections.abc import Mapping
-from typing import Final, Literal
 
 from xai.contract.ids import RowValue, keyframe_id
 from xai.contract.model import FrameImageRef, KeyFrame
@@ -24,8 +23,6 @@ from xai.k1_harvester.timebase import round_ms
 
 PREVIEW_SOURCE = SourceRef(stage=Stage.KEYFRAMES, record_id="results-table.svelte#previewFrame", mode="read")
 """The GUI code that chooses the frame: the formula is WatchOut's, K1 applies it."""
-
-SELECTION: Final[Literal["gui_preview_midpoint"]] = "gui_preview_midpoint"
 
 _CLOCK = re.compile(r"^(\d+):(\d{2}):(\d{2})(?:\.(\d{1,3}))?$")
 _JS_DECIMAL = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
@@ -104,7 +101,6 @@ def harvest_key_frame(
         keyframe_id=keyframe_id(frame),
         frame_index=frame,
         t_s=t_s,
-        selection=SELECTION,
         frame_image_ref=image_ref,
         source_ref=PREVIEW_SOURCE,
         unavailable=unavailable or None,

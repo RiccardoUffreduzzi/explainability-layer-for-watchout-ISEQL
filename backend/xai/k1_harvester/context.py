@@ -8,14 +8,13 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
 
-from xai.contract.model import Condition, Modality, RowMatch
+from xai.contract.model import Condition, Modality
 from xai.k1_harvester.ports import (
     AnalysisSnapshot,
     Branch,
     CodeFacts,
     DetectedRow,
     DetectionRecord,
-    ModelForm,
     ParamsSnapshot,
     RuleLayout,
     RuleSnapshot,
@@ -24,7 +23,6 @@ from xai.k1_harvester.ports import (
     WatchOutReader,
     WatchOutRecords,
 )
-from xai.k1_harvester.request import HarvestRequest
 from xai.k1_harvester.rows import RowColumns
 from xai.k1_harvester.timebase import TimeBase, TimedAnchor
 
@@ -85,15 +83,6 @@ class AnalysisReadings:
 
 
 @dataclass(frozen=True)
-class OriginMatchRow:
-    """A row of Evento_A or Evento_B produced by the same interval rows as the located row."""
-
-    modality: Modality
-    detection: DetectionRecord
-    row: DetectedRow
-
-
-@dataclass(frozen=True)
 class RowOrigin:
     """Which modality and which branches of the rule the located row comes from."""
 
@@ -101,10 +90,9 @@ class RowOrigin:
     branches: tuple[Branch, ...]
     """The branches with a witness of the row, in rule order."""
     modality_sets: tuple[DetectionRecord, ...]
-    """Evento_A and Evento_B (condition C), or the row's own detection."""
+    """Evento_A and Evento_B of the event (condition C); none for A and B."""
     absent_modalities: tuple[Modality, ...]
     """Modalities whose rule the event does not have."""
-    matched: tuple[OriginMatchRow, ...] = ()
 
     @property
     def branch(self) -> Branch | None:
@@ -124,7 +112,6 @@ class PreparedRule:
 class HarvestContext:
     """One located detection row and everything read to find it."""
 
-    request: HarvestRequest
     condition: Condition
     readings: AnalysisReadings
     rule: RuleSnapshot
@@ -132,16 +119,11 @@ class HarvestContext:
     row: DetectedRow
     row_columns: RowColumns
     """What each column of the row holds; ``layout`` stays the rule's."""
-    row_match: RowMatch
     event_id: str
     interval: TimedAnchor
     """The row's start and end, as ``detect_event`` finds them."""
     origin: RowOrigin
     extracted_at: datetime
-
-    @property
-    def form(self) -> ModelForm:
-        return self.detection.layout.form
 
     @property
     def layout(self) -> RuleLayout:

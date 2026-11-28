@@ -69,7 +69,6 @@ def test_the_key_frame_names_the_frame_its_time_and_the_video() -> None:
 
     assert reason is None and key_frame is not None
     assert (key_frame.keyframe_id, key_frame.frame_index, key_frame.t_s) == ("kf_108", 108, 4.5)
-    assert key_frame.selection == "gui_preview_midpoint"
     assert key_frame.source_ref.stage is Stage.KEYFRAMES
     assert key_frame.frame_image_ref is not None
     assert key_frame.frame_image_ref.video_path == "/videos/a1.mp4"

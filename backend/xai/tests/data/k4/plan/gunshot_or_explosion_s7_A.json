@@ -16,12 +16,12 @@
     "branches": [
       "s1"
     ],
-    "contract_hash": "7720bcfa9b766d4259747c3ce94235dbbbba30e304b5f7edcc7a2ed8c0fbb0c4",
-    "contract_version": "0.6.0-k1",
+    "contract_hash": "3b76978f73c89c81d5058449dac990ea078d58ad945ab6f0521baca83c99a470",
+    "contract_version": "0.7.0-k1",
     "event_id": "ev_b04365241841",
     "label": "gunshot_or_explosion",
     "model_id": "gunshot_or_explosion/A",
-    "plan_hash": "17b9920b615f0fb958e3a2e619b8327902f43f41f859f9676d27c45582d064ef",
+    "plan_hash": "9940414347760e9282137eb5d9fdef7d0a445bf16a2dd8cb178230311cd086c8",
     "plan_version": "0.4.0-k4",
     "source_of_truth_version": "0.4.0-k2"
   },

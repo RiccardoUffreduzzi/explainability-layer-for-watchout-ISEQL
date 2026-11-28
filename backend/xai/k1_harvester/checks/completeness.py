@@ -15,7 +15,6 @@ NULL_BY_DESIGN = (
     "rule.constraints[*].parent",  # the root of the rule
     "rule.constraints[*].branch",  # a set operation combines branches
     "rule.constraints[*].payload.params[*].raw",  # a literal parameter has no key
-    "harvest_report.request.row.*",  # a null column of the detection row
 )
 
 
@@ -40,9 +39,8 @@ def check_completeness(data: dict[str, Any]) -> list[Violation]:
 
 
 def _by_design(field: Path) -> bool:
-    """``[*]`` stands for any list position; a final ``.*`` for any key."""
-    text = pattern(field)
-    return any(text.startswith(p[:-1]) if p.endswith(".*") else text == p for p in NULL_BY_DESIGN)
+    """``[*]`` stands for any list position."""
+    return pattern(field) in NULL_BY_DESIGN
 
 
 def _covered(data: dict[str, Any], field: Path) -> bool:

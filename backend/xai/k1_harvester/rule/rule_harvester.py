@@ -51,7 +51,6 @@ class RuleHarvester:
             expression=expression,
             expression_saved=saved,
             structure_ref=ctx.rule.source(),
-            model_form=ctx.form,
             projection=projection,
             constraints=nodes,
         )

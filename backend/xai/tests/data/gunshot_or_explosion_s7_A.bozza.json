@@ -1,7 +1,7 @@
 {
   "$comment": "Caso golden: disgiunzione con classi diverse per alternativa; la colonna si chiama M1_person ma l'entità 4 è un veicolo, e l'argomento prende la classe dell'entità. Prodotta da K1 sul database di test (tests/support.py, build_fixture_db) con i parametri di default della regola. Intervalli, partecipanti e riga sono reali (DB di ablation, scena 7); la regola è quella del seed. Il DB di ablation non ha la riga Analyses: SamplingRate=24, AudioWindow/AudioHop e provider sono ipotizzati. I testi della bozza sono in inglese.",
   "contract_meta": {
-    "contract_version": "0.6.0-k1",
+    "contract_version": "0.7.0-k1",
     "analysis_id": "gemini_3_6_flash_qwen2_audio_s7",
     "source_snapshot": {
       "extracted_at": "2026-10-06T20:00:00Z"
@@ -102,9 +102,7 @@
     "arguments": [
       {
         "role": "M1.arg1",
-        "class": "vehicle",
-        "entity_id": "ent_4",
-        "column": "M1_person"
+        "entity_id": "ent_4"
       }
     ],
     "modality_rules": {
@@ -115,43 +113,11 @@
         "rule_ref": "gunshot_or_explosion/B"
       }
     },
-    "modality_detections": [
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 120,
-          "end_frame": 240,
-          "start_s": 5.0,
-          "end_s": 10.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/gunshot_or_explosion/A@gemini_3_6_flash_qwen2_audio_s7/{\"M1.et\":10.0,\"M1.st\":5.0,\"M1_person\":4}",
-          "mode": "read"
-        }
-      },
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 0,
-          "end_frame": 96,
-          "start_s": 0.0,
-          "end_s": 4.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/gunshot_or_explosion/A@gemini_3_6_flash_qwen2_audio_s7/{\"M1.et\":4.0,\"M1.st\":0.0,\"M1_person\":1}",
-          "mode": "read"
-        }
-      }
-    ],
+    "modality_detections": [],
     "key_frame": {
       "keyframe_id": "kf_180",
       "frame_index": 180,
       "t_s": 7.5,
-      "selection": "gui_preview_midpoint",
       "frame_image_ref": {
         "video_path": "/videos/gemini_3_6_flash_qwen2_audio_s7.mp4",
         "source_ref": {
@@ -180,7 +146,6 @@
       "record_id": "EventSpec/gunshot_or_explosion/A",
       "mode": "read"
     },
-    "model_form": "F2",
     "projection": [
       "M1.arg1",
       "M1.st",
@@ -308,7 +273,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s1",
@@ -395,22 +359,6 @@
     }
   ],
   "harvest_report": {
-    "request": {
-      "analysis_id": "gemini_3_6_flash_qwen2_audio_s7",
-      "event_type": "gunshot_or_explosion",
-      "condition": "A",
-      "params": "defaults",
-      "row": {
-        "M1_person": 4,
-        "M1.st": 5.0,
-        "M1.et": 10.0
-      }
-    },
-    "row_match": {
-      "rows_returned": 2,
-      "matches": 1,
-      "matched_index": 0
-    },
     "checks": [
       {
         "name": "completeness",

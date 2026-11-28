@@ -2,16 +2,16 @@
   "plan": {
     "plan_meta": {
       "plan_version": "0.4.0-k4",
-      "contract_hash": "adc57decea370104d511441c3fedc8ad203b32af4777e961cc99b72292ee6eb4",
+      "contract_hash": "5488b4bd7f23b4ee4903ccff1c9e2724afdccb5cd778d0d777281126e1c51b14",
       "source_of_truth_version": "0.4.0-k2",
-      "contract_version": "0.6.0-k1",
+      "contract_version": "0.7.0-k1",
       "event_id": "ev_beffcb6f2a6e",
       "model_id": "handoff/A",
       "label": "handoff",
       "branches": [
         "s1"
       ],
-      "plan_hash": "72f6bbf1f9e0209e8df6b2516a10e7dd13306f106ad785d00e8bfe01574139cc"
+      "plan_hash": "c89d0445c2d8315138eb2d02c5756de2f7f44bd60ac837f807af095919be9e7e"
     },
     "steps": [
       {

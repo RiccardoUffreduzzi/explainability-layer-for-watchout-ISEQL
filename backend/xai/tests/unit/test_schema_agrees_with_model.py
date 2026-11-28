@@ -52,11 +52,6 @@ def _anchor(draft: Draft) -> dict[str, Any]:
     return anchor
 
 
-def _row_match(draft: Draft) -> dict[str, Any]:
-    row_match: dict[str, Any] = draft["harvest_report"]["row_match"]
-    return row_match
-
-
 def _node(draft: Draft, kind: str) -> dict[str, Any]:
     return next(n for n in draft["rule"]["constraints"] if n["kind"] == kind)
 
@@ -96,9 +91,6 @@ CASES: dict[str, tuple[Mutation, bool]] = {
         lambda d: _check(d).update(passed=False, violations=[_violation(d)]),
         True,
     ),
-    # RowMatch: a draft answers one row that was found.
-    "no row matched": (lambda d: _row_match(d).update(matches=0), False),
-    "no row returned": (lambda d: _row_match(d).update(rows_returned=0), False),
     # Strict types: no number or boolean written as text.
     "fps written as text": (
         lambda d: d["contract_meta"]["pipeline_config"]["sampling"].update(source_fps="24"),
@@ -114,7 +106,7 @@ CASES: dict[str, tuple[Mutation, bool]] = {
     # Version identity.
     "another contract version": (lambda d: d["contract_meta"].update(contract_version="0.2.0"), False),
     "the previous contract version": (
-        lambda d: d["contract_meta"].update(contract_version="0.2.0-k1"),
+        lambda d: d["contract_meta"].update(contract_version="0.6.0-k1"),
         False,
     ),
     # Timestamps: RFC 3339 text with an offset.
@@ -186,12 +178,8 @@ DESCRIPTION_CASES: dict[str, tuple[Mutation, bool]] = {
     ),
 }
 
-# Rules that compare two fields, or a calendar, are beyond JSON Schema: only the model checks them.
+# A calendar date and an integer written as a float are beyond JSON Schema: only the model checks them.
 KNOWN_GAPS: dict[str, Mutation] = {
-    "more matches than rows": lambda d: _row_match(d).update(rows_returned=1, matches=2),
-    "matched index past the rows": lambda d: _row_match(d).update(
-        matched_index=_row_match(d)["rows_returned"]
-    ),
     "date that does not exist": lambda d: _snapshot(d).update(extracted_at="2026-02-30T20:00:00Z"),
     "integer field written as 24.0": lambda d: _anchor(d).update(start_frame=24.0),
 }

@@ -1,7 +1,7 @@
 {
   "$comment": "Caso golden: argomenti della stessa classe (args_ordered = false) e righe simmetriche (1, 2) e (2, 1). Prodotta da K1 sul database di test (tests/support.py, build_fixture_db) con i parametri di default della regola. Intervalli, partecipanti e riga sono reali (DB di ablation, scena 5); la regola è quella del seed. Il DB di ablation non ha la riga Analyses: SamplingRate=24, AudioWindow/AudioHop e provider sono ipotizzati. I testi della bozza sono in inglese.",
   "contract_meta": {
-    "contract_version": "0.6.0-k1",
+    "contract_version": "0.7.0-k1",
     "analysis_id": "gemini_3_6_flash_qwen2_audio_s5",
     "source_snapshot": {
       "extracted_at": "2026-10-06T20:00:00Z"
@@ -102,15 +102,11 @@
     "arguments": [
       {
         "role": "M1.arg1",
-        "class": "person",
-        "entity_id": "ent_1",
-        "column": "M1_person"
+        "entity_id": "ent_1"
       },
       {
         "role": "M1.arg2",
-        "class": "person",
-        "entity_id": "ent_2",
-        "column": "M1_person2"
+        "entity_id": "ent_2"
       }
     ],
     "modality_rules": {
@@ -121,43 +117,11 @@
         "rule_ref": "fight/B"
       }
     },
-    "modality_detections": [
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 0,
-          "end_frame": 120,
-          "start_s": 0.0,
-          "end_s": 5.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/fight/A@gemini_3_6_flash_qwen2_audio_s5/{\"M1.et\":5.0,\"M1.st\":0.0,\"M1_person\":1,\"M1_person2\":2}",
-          "mode": "read"
-        }
-      },
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 0,
-          "end_frame": 120,
-          "start_s": 0.0,
-          "end_s": 5.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/fight/A@gemini_3_6_flash_qwen2_audio_s5/{\"M1.et\":5.0,\"M1.st\":0.0,\"M1_person\":2,\"M1_person2\":1}",
-          "mode": "read"
-        }
-      }
-    ],
+    "modality_detections": [],
     "key_frame": {
       "keyframe_id": "kf_60",
       "frame_index": 60,
       "t_s": 2.5,
-      "selection": "gui_preview_midpoint",
       "frame_image_ref": {
         "video_path": "/videos/gemini_3_6_flash_qwen2_audio_s5.mp4",
         "source_ref": {
@@ -186,7 +150,6 @@
       "record_id": "EventSpec/fight/A",
       "mode": "read"
     },
-    "model_form": "F2",
     "projection": [
       "M1.arg1",
       "M1.arg2",
@@ -366,7 +329,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s1",
@@ -446,23 +408,6 @@
     }
   ],
   "harvest_report": {
-    "request": {
-      "analysis_id": "gemini_3_6_flash_qwen2_audio_s5",
-      "event_type": "fight",
-      "condition": "A",
-      "params": "defaults",
-      "row": {
-        "M1_person": 1,
-        "M1_person2": 2,
-        "M1.st": 0.0,
-        "M1.et": 5.0
-      }
-    },
-    "row_match": {
-      "rows_returned": 2,
-      "matches": 1,
-      "matched_index": 0
-    },
     "checks": [
       {
         "name": "completeness",

@@ -12,7 +12,6 @@ def test_reason_catalog() -> None:
         "analysis_record_missing",
         "modality_rule_absent",
         "glossary_definition_not_in_system",
-        "conflicting_records",
         "entity_not_described",
     }
 

@@ -82,7 +82,6 @@ def _key_frame(video_path: Path | None, frame: int = 108) -> KeyFrame:
                 "keyframe_id": f"kf_{frame}",
                 "frame_index": frame,
                 "t_s": frame / 24,
-                "selection": "gui_preview_midpoint",
                 "frame_image_ref": image_ref,
                 "source_ref": {
                     "stage": "keyframes",

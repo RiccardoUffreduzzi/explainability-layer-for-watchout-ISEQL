@@ -10,11 +10,12 @@ from xai.contract import ids
 def test_event_id_reproduces_the_examples(example: dict[str, Any]) -> None:
     # The ID is computed on the row as the engine returns it (event.source_ref), not as
     # the request wrote it: a row copied from the GUI gets the same ID.
-    request = example["harvest_report"]["request"]
-    record_id = example["event"]["source_ref"]["record_id"]
+    event = example["event"]
+    record_id = event["source_ref"]["record_id"]
     row = json.loads(record_id[record_id.index("/{") + 1 :])
+    condition = event["model_id"].rpartition("/")[2]
 
-    computed = ids.event_id(request["analysis_id"], request["event_type"], request["condition"], row)
+    computed = ids.event_id(example["contract_meta"]["analysis_id"], event["label"], condition, row)
 
     assert computed == example["event"]["event_id"]
 
@@ -44,10 +45,11 @@ def test_event_id_rejects_names_that_would_be_ambiguous(bad: str) -> None:
 
 
 def test_detection_row_reference_is_the_canonical_row(example: dict[str, Any]) -> None:
-    request = example["harvest_report"]["request"]
-    detection = f"detection/{request['event_type']}/{request['condition']}@{request['analysis_id']}"
+    detection = f"detection/{example['event']['model_id']}@{example['contract_meta']['analysis_id']}/"
+    record_id = example["event"]["source_ref"]["record_id"]
 
-    assert example["event"]["source_ref"]["record_id"] == f"{detection}/{ids.canonical_row(request['row'])}"
+    assert record_id.startswith(detection)
+    assert record_id == detection + ids.canonical_row(json.loads(record_id.removeprefix(detection)))
 
 
 def test_record_ids() -> None:

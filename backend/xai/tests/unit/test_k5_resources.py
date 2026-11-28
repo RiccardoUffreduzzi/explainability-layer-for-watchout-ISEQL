@@ -33,7 +33,7 @@ def test_the_configuration_names_the_model_and_never_a_key() -> None:
 
     assert config.llm is not None
     assert (config.llm.provider, config.llm.temperature, config.llm.seed) == ("gemini", 0.0, 42)
-    assert (config.max_attempts, config.time_format, config.llm.timeout_s) == (3, "m:ss", 120.0)
+    assert (config.max_attempts, config.time_format, config.llm.timeout_s) == (3, "m:ss", 300.0)
     text = REPORT_CONFIG_PATH.read_text(encoding="utf-8")
     assert re.search(r"^\s*[a-z_]*key\s*:", text, re.MULTILINE | re.IGNORECASE) is None
 

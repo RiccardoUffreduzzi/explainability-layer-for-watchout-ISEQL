@@ -10,7 +10,6 @@ from pydantic import (
     ConfigDict,
     Field,
     NonNegativeInt,
-    PositiveInt,
     StrictFloat,
     StrictInt,
     StringConstraints,
@@ -25,7 +24,6 @@ from xai.contract.ids import (
     INTERVAL_ID_PATTERN,
     KEYFRAME_ID_PATTERN,
     TERM_ID_PATTERN,
-    RowValue,
 )
 from xai.contract.primitives import (
     Anchor,
@@ -39,7 +37,7 @@ from xai.contract.primitives import (
 )
 from xai.contract.reasons import CheckName, NoteCode, Reason
 
-ContractVersion = Literal["0.6.0-k1"]
+ContractVersion = Literal["0.7.0-k1"]
 CONTRACT_VERSION: Final[str] = get_args(ContractVersion)[0]
 """Version of the draft format; the JSON schema is bound to it (``$id`` and ``const``)."""
 
@@ -158,12 +156,11 @@ class ContractMeta(ContractModel):
 
 
 class Argument(ContractModel):
+    """An entity of the detection row; its class is the one of ``entities``."""
+
     role: NonEmptyStr
     """Projected field, e.g. ``M1.arg1``."""
-    class_: NonEmptyStr = Field(alias="class")
     entity_id: EntityId
-    column: NonEmptyStr
-    """Column of the detection row, e.g. ``M1_person``."""
 
 
 class RuleRef(ContractModel):
@@ -179,7 +176,7 @@ class ModalityRules(ContractModel):
 
 
 class ModalityDetection(ContractModel):
-    """A row of Evento_A or Evento_B of the same event type in the same analysis."""
+    """A row of Evento_A or Evento_B of the same event type in the same analysis (condition C)."""
 
     modality: Modality
     interval: Anchor
@@ -187,17 +184,11 @@ class ModalityDetection(ContractModel):
     unavailable: UnavailableMap | None = absent_if_none()
 
 
-class OriginMatch(ContractModel):
-    modality: Modality
-    source_ref: SourceRef
-
-
 class OriginBasis(ContractModel):
-    """Which branch and which modality rows decided ``modality_origin`` of a C row."""
+    """Which branches of a C row have a witness in WatchOut's lineage."""
 
     branch: NonEmptyStr
-    matched: list[OriginMatch]
-    method: NonEmptyStr
+    """The branch names, in rule order, joined by ``", "``."""
 
 
 class FrameImageRef(ContractModel):
@@ -219,7 +210,6 @@ class KeyFrame(ContractModel):
     frame_index: NonNegativeInt
     t_s: float | None
     """``frame_index / FrameRate``, rounded to the millisecond."""
-    selection: Literal["gui_preview_midpoint"]
     frame_image_ref: FrameImageRef | None
     source_ref: SourceRef
     unavailable: UnavailableMap | None = absent_if_none()
@@ -235,6 +225,7 @@ class EventRecord(ContractModel):
     arguments: list[Argument]
     modality_rules: ModalityRules
     modality_detections: list[ModalityDetection]
+    """Only for condition C, the only multimodal one: empty for A and B."""
     key_frame: KeyFrame | None
     source_ref: SourceRef
     unavailable: UnavailableMap | None = absent_if_none()
@@ -400,7 +391,6 @@ class RuleRecord(ContractModel):
     expression_saved: NonEmptyStr
     """``iseql_text`` saved by WatchOut, unchanged."""
     structure_ref: SourceRef
-    model_form: Literal["F1", "F2", "F3"]
     projection: list[NonEmptyStr]
     constraints: Annotated[list[ConstraintNode], Field(min_length=1)]
     unavailable: UnavailableMap | None = absent_if_none()
@@ -465,8 +455,6 @@ class IntervalRecord(ContractModel):
     """True: ``args`` follow the argument positions of the rule."""
     anchor: Anchor
     confidence: float | None
-    used_by_rule: bool
-    """True: the interval is in a witness of the row"""
     bindings: Annotated[list[IntervalBinding], Field(min_length=1)]
     """The variables the interval satisfied, branch by branch, in rule order."""
     source_ref: SourceRef
@@ -496,36 +484,6 @@ class GlossaryEntry(ContractModel):
 
 
 # --------------------------------------------------------------------------- harvest_report
-
-
-class RequestEcho(ContractModel):
-    """The request the draft answers."""
-
-    analysis_id: NonEmptyStr
-    event_type: NonEmptyStr
-    condition: Condition
-    params: Literal["auto", "saved", "defaults"]
-    row: dict[NonEmptyStr, RowValue]
-
-
-class RowMatch(ContractModel):
-    """How the request's row was found among the rows of the detection.
-
-    ``matches <= rows_returned`` and ``matched_index < rows_returned`` compare two
-    fields, which JSON Schema cannot express: only the model checks them.
-    """
-
-    rows_returned: PositiveInt
-    matches: PositiveInt
-    matched_index: NonNegativeInt
-
-    @model_validator(mode="after")
-    def _match_is_consistent(self) -> "RowMatch":
-        if not 1 <= self.matches <= self.rows_returned:
-            raise ValueError("a draft needs 1 <= matches <= rows_returned")
-        if self.matched_index >= self.rows_returned:
-            raise ValueError("matched_index must point to a returned row")
-        return self
 
 
 class Violation(ContractModel):
@@ -566,8 +524,6 @@ class Note(ContractModel):
 
 
 class HarvestReport(ContractModel):
-    request: RequestEcho
-    row_match: RowMatch
     checks: list[CheckResult]
     missing_fields: list[MissingField]
     """Every null field of the draft by path, with its reason: K2's main input for ``data_not_available``."""

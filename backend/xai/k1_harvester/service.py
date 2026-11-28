@@ -55,15 +55,10 @@ class StageHarvester:
         return self.locator.prepare(readings, rule)
 
     def harvest_row(
-        self,
-        request: HarvestRequest,
-        readings: AnalysisReadings,
-        prepared: PreparedRule,
-        matches: list[int],
-        extracted_at: datetime,
+        self, readings: AnalysisReadings, prepared: PreparedRule, index: int, extracted_at: datetime
     ) -> ContractDraft:
-        """The draft of a row already found: ``matches`` are its index and those of its copies."""
-        return self._draft(self.locator.context(request, readings, prepared, matches, extracted_at))
+        """The draft of the row at ``index`` of the detection, already found."""
+        return self._draft(self.locator.context(readings, prepared, index, extracted_at))
 
     def _draft(self, ctx: HarvestContext) -> ContractDraft:
         builder = DraftBuilder(ctx)

@@ -1,7 +1,7 @@
 {
   "report_meta": {
     "attempts": 1,
-    "contract_hash": "0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779",
+    "contract_hash": "05ec0ae61a63879ee3cf1a31e44cbbef2f340216672b9a65fd79a22833fc6b2c",
     "event_id": "ev_69409d7b3e1a",
     "key_frame_images": true,
     "label": "suspicious_near_vehicle",
@@ -12,7 +12,7 @@
       "temperature": 0.0
     },
     "model_id": "suspicious_near_vehicle/A",
-    "plan_hash": "58fccbb19bcc022910ce291d5e8b455570db914603e5dc852ceab4b04b51e324",
+    "plan_hash": "50176ca0ea79c47b7306bb476a49791064aafb2b329225bdeab505e143af4caf",
     "prompt_version": "report1@ef0dcde0e1f9",
     "report": 1,
     "report_version": "0.3.0-k5",
@@ -415,13 +415,13 @@
           "step_ids": [
             "s_prov_contract_hash"
           ],
-          "text": "Source of truth: contract 0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779.",
+          "text": "Source of truth: contract 05ec0ae61a63879ee3cf1a31e44cbbef2f340216672b9a65fd79a22833fc6b2c.",
           "values": [
             {
               "form": "plain",
               "name": "contract_hash",
               "ref": "#/contract_meta/contract_hash",
-              "text": "0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779"
+              "text": "05ec0ae61a63879ee3cf1a31e44cbbef2f340216672b9a65fd79a22833fc6b2c"
             }
           ]
         }

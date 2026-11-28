@@ -6,7 +6,7 @@ import pytest
 
 from xai.adapters.resource_files import load_glossary
 from xai.contract.model import ConstraintNode, SelectionNode
-from xai.k4_planner.readings import READING_CONDITION
+from xai.k4_planner.readings import INFINITE, reading_condition
 from xai.k4_planner.rules import RULES
 from xai.k4_planner.rules.selection import TERM_KIND
 
@@ -27,8 +27,9 @@ def test_a_selection_node_has_a_glossary_kind_for_each_modality() -> None:
 
 
 @pytest.mark.parametrize("operator", sorted(load_glossary().operators))
-def test_every_reading_of_the_glossary_follows_the_grammar(operator: str) -> None:
+def test_every_reading_of_the_glossary_is_one_k4_can_choose(operator: str) -> None:
     conditions = [r.condition for r in load_glossary().operators[operator].parameter_readings]
+    choosable = {reading_condition(param, value) for param in ("δ", "ε") for value in (INFINITE, 1)}
 
     assert conditions
-    assert all(READING_CONDITION.fullmatch(c) for c in conditions)
+    assert set(conditions) <= choosable

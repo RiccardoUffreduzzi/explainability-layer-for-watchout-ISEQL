@@ -48,7 +48,6 @@ reasons:
   analysis_record_missing: the record of the analysis does not have this value
   modality_rule_absent: the event has no rule for this modality
   glossary_definition_not_in_system: the term has no definition in the system
-  conflicting_records: two records of the system give different values
   entity_not_described: the video model did not describe this entity in the analysis
 
 missing_fields:

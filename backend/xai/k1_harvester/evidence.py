@@ -27,6 +27,7 @@ from xai.contract.reasons import NoteCode, Reason
 from xai.k1_harvester.context import HarvestContext
 from xai.k1_harvester.descriptions import Window, choose_description
 from xai.k1_harvester.gaps import REID, VISUAL_CONFIDENCE
+from xai.k1_harvester.modality import argument_classes
 from xai.k1_harvester.ports import (
     AudioIntervalRow,
     EngineError,
@@ -170,8 +171,9 @@ class EvidenceHarvester:
             window = Window(relation.start_frame, relation.end_frame)
             if window not in windows.setdefault(p.class_id, []):
                 windows[p.class_id].append(window)
-        row_entities = {int(a.entity_id[len("ent_") :]): a.class_ for a in event.arguments}
-        entities = self._entities(ctx, row_entities, participants, windows, event.interval.start_frame)
+        entities = self._entities(
+            ctx, argument_classes(ctx), participants, windows, event.interval.start_frame
+        )
 
         notes = [Note(code=NoteCode.SELECTION_BASIS, detail=self._basis(ctx, used))]
         return entities, intervals, notes
@@ -197,7 +199,6 @@ class EvidenceHarvester:
             args_ordered=len(args) == len(used.args),
             anchor=timed.anchor,
             confidence=None,
-            used_by_rule=True,
             bindings=list(used.bindings),
             source_ref=SourceRef(
                 stage=Stage.IAD, record_id=f"VisualPerInterval/{row.relation_id}", mode="read"
@@ -225,7 +226,6 @@ class EvidenceHarvester:
             args_ordered=True,
             anchor=timed.anchor,
             confidence=row.confidence,
-            used_by_rule=True,
             bindings=list(used.bindings),
             source_ref=SourceRef(
                 stage=Stage.AUDIO, record_id=f"AudioPerInterval/{row.interval_id}", mode="read"

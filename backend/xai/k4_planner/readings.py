@@ -5,17 +5,12 @@ condition ``<param> = ∞`` (``engine_value`` is ``inf``) or ``<param> = d``
 (a number rendered through ``value_ref``).
 """
 
-import re
 from dataclasses import dataclass
-from typing import Final
 
 from xai.contract.ids import term_id
 from xai.contract.model import TemporalOperatorNode
 from xai.contract.plan import PlanNote, PlanNoteCode, Reading, UnmatchedReading
 from xai.k4_planner.view import SourceOfTruthView
-
-READING_CONDITION: Final = re.compile(r"^(δ|ε) = (∞|d)$")
-"""Grammar of the conditions of the glossary readings"""
 
 INFINITE = "inf"
 """threshold without limit."""

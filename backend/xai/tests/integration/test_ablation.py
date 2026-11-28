@@ -177,7 +177,6 @@ def test_f3_rows_are_the_rows_of_their_modality_rules(
                 continue
             if condition == "C":
                 for draft in (r.draft for r in rule.results if r.draft is not None):
-                    assert draft.rule.model_form == "F3"
                     by_origin[event_type, draft.event.modality_origin] += 1
             else:
                 own[event_type, "visual" if condition == "A" else "audio"] += rule.rows_returned or 0
@@ -202,12 +201,8 @@ def test_a_visual_f3_row_has_its_vehicle_in_the_st_column(
     assert visual.event.modality_origin == "visual"
     assert visual.event.origin_basis is not None and visual.event.origin_basis.branch == "right"
     [argument] = visual.event.arguments
-    assert (argument.column, argument.role, argument.class_, argument.entity_id) == (
-        "st",
-        "M1.arg1",
-        "vehicle",
-        "ent_12",
-    )
+    assert (argument.role, argument.entity_id) == ("M1.arg1", "ent_12")
+    assert [e.class_ for e in visual.entities if e.entity_id == "ent_12"] == ["vehicle"]
     assert (visual.event.interval.start_s, visual.event.interval.end_s) == (6.0, 10.0)
 
 

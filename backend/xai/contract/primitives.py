@@ -124,10 +124,8 @@ class Stage(str, Enum):
     read through the method that returns it, or an entry of ``glossary.yaml``.
     """
 
-    SAMPLING = "sampling"
     VLM = "vlm"
     REID = "reid"
-    LAMBDA = "Λ"
     IAD = "iad"
     AUDIO = "audio"
     ISEQL = "iseql"

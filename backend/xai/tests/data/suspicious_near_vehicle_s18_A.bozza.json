@@ -1,7 +1,7 @@
 {
   "$comment": "Caso golden: nodo duration (M1.et − M1.st) >= 3 secondi. Prodotta da K1 sul database di test (tests/support.py, build_fixture_db) con i parametri di default della regola. Intervalli, partecipanti e riga sono reali (DB di ablation, scena 18); la regola è quella del seed. Il DB di ablation non ha la riga Analyses: SamplingRate=24, AudioWindow/AudioHop e provider sono ipotizzati. I testi della bozza sono in inglese.",
   "contract_meta": {
-    "contract_version": "0.6.0-k1",
+    "contract_version": "0.7.0-k1",
     "analysis_id": "gemini_3_6_flash_qwen2_audio_s18",
     "source_snapshot": {
       "extracted_at": "2026-10-06T20:00:00Z"
@@ -102,15 +102,11 @@
     "arguments": [
       {
         "role": "M1.arg1",
-        "class": "person",
-        "entity_id": "ent_6",
-        "column": "M1_person"
+        "entity_id": "ent_6"
       },
       {
         "role": "M1.arg2",
-        "class": "vehicle",
-        "entity_id": "ent_1",
-        "column": "M1_vehicle"
+        "entity_id": "ent_1"
       }
     ],
     "modality_rules": {
@@ -119,28 +115,11 @@
       },
       "audio": null
     },
-    "modality_detections": [
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 48,
-          "end_frame": 168,
-          "start_s": 2.0,
-          "end_s": 7.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/suspicious_near_vehicle/A@gemini_3_6_flash_qwen2_audio_s18/{\"M1.et\":7.0,\"M1.st\":2.0,\"M1_person\":6,\"M1_vehicle\":1}",
-          "mode": "read"
-        }
-      }
-    ],
+    "modality_detections": [],
     "key_frame": {
       "keyframe_id": "kf_108",
       "frame_index": 108,
       "t_s": 4.5,
-      "selection": "gui_preview_midpoint",
       "frame_image_ref": {
         "video_path": "/videos/gemini_3_6_flash_qwen2_audio_s18.mp4",
         "source_ref": {
@@ -175,7 +154,6 @@
       "record_id": "EventSpec/suspicious_near_vehicle/A",
       "mode": "read"
     },
-    "model_form": "F2",
     "projection": [
       "M1.arg1",
       "M1.arg2",
@@ -357,7 +335,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s1",
@@ -437,23 +414,6 @@
     }
   ],
   "harvest_report": {
-    "request": {
-      "analysis_id": "gemini_3_6_flash_qwen2_audio_s18",
-      "event_type": "suspicious_near_vehicle",
-      "condition": "A",
-      "params": "defaults",
-      "row": {
-        "M1_person": 6,
-        "M1_vehicle": 1,
-        "M1.st": 2.0,
-        "M1.et": 7.0
-      }
-    },
-    "row_match": {
-      "rows_returned": 1,
-      "matches": 1,
-      "matched_index": 0
-    },
     "checks": [
       {
         "name": "completeness",

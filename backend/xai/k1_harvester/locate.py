@@ -10,7 +10,7 @@ from datetime import datetime
 from typing import TypeVar
 
 from xai.contract.ids import event_id
-from xai.contract.model import Condition, RowMatch
+from xai.contract.model import Condition
 from xai.contract.reasons import InputError
 from xai.k1_harvester.context import AnalysisReadings, HarvestContext, PreparedRule
 from xai.k1_harvester.modality import resolve_origin
@@ -107,26 +107,21 @@ class EventLocator:
         rule = self.rule(readings, request.event_type, condition)
         prepared = self.prepare(readings, rule)
         rows = prepared.detection.rows
-        matches = [i for i, row in enumerate(rows) if row_matches(request.row, row)]
-        if not matches:
+        index = next((i for i, row in enumerate(rows) if row_matches(request.row, row)), None)
+        if index is None:
             raise HarvestFailure.input(
                 InputError.EVENT_NOT_REPRODUCIBLE,
                 f"{rule.ref} returns {len(rows)} row(s) on {readings.analysis.analysis_id} "
                 f"with the {readings.params.origin} parameters, none equal to the requested row",
             )
-        return self.context(request, readings, prepared, matches, extracted_at)
+        return self.context(readings, prepared, index, extracted_at)
 
     def context(
-        self,
-        request: HarvestRequest,
-        readings: AnalysisReadings,
-        prepared: PreparedRule,
-        matches: list[int],
-        extracted_at: datetime,
+        self, readings: AnalysisReadings, prepared: PreparedRule, index: int, extracted_at: datetime
     ) -> HarvestContext:
-        """The context of a row already found: ``matches`` are its index and those of its copies."""
+        """The context of a row already found at ``index`` of the detection."""
         rule, detection = prepared.rule, prepared.detection
-        row: DetectedRow = detection.rows[matches[0]]
+        row: DetectedRow = detection.rows[index]
         columns = row_columns(detection.layout, row)
         interval = extent_anchor(row.values, columns.extent, readings.timebase, "interval")
         if interval is None:
@@ -138,16 +133,12 @@ class EventLocator:
             lambda: resolve_origin(readings, detection, row), f"{rule.event_type} (rules A and B)"
         )
         return HarvestContext(
-            request=request,
             condition=rule.condition,
             readings=readings,
             rule=rule,
             detection=detection,
             row=row,
             row_columns=columns,
-            row_match=RowMatch(
-                rows_returned=len(detection.rows), matches=len(matches), matched_index=matches[0]
-            ),
             event_id=event_id(readings.analysis.analysis_id, rule.event_type, rule.condition, row.values),
             interval=interval,
             origin=origin,

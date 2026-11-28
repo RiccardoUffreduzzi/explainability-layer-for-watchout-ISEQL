@@ -342,10 +342,6 @@ class Witness:
     branch: str
     intervals: tuple[WitnessInterval, ...]
 
-    @property
-    def keys(self) -> frozenset[tuple[str, int]]:
-        return frozenset(i.key for i in self.intervals)
-
 
 @dataclass(frozen=True)
 class DetectedRow:

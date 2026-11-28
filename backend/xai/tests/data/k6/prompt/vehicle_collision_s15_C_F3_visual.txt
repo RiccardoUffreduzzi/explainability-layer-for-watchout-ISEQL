@@ -46,16 +46,16 @@ Only the text of the report: the section titles and their sentences, nothing bef
   "plan": {
     "plan_meta": {
       "plan_version": "0.4.0-k4",
-      "contract_hash": "e07ee5290270f841d1bad1bf6c712349e45c4f2d5e2dac5217bf0e620a61ea94",
+      "contract_hash": "cfd88008a95714dbc340887a44e97388d7d80aae5ee8cff0a51f56d7b9df8e5b",
       "source_of_truth_version": "0.4.0-k2",
-      "contract_version": "0.6.0-k1",
+      "contract_version": "0.7.0-k1",
       "event_id": "ev_f61f6c2d9945",
       "model_id": "vehicle_collision/C",
       "label": "vehicle_collision",
       "branches": [
         "right"
       ],
-      "plan_hash": "50c54cd95b779cc9cae9f409cea0ce9258e1457ef7b1096a76d7ab97c676e886"
+      "plan_hash": "b0f77e994f73aee2bd5d89fec0a0b5fceaee8349eb0f1524011d2846a475b466"
     },
     "steps": [
       {

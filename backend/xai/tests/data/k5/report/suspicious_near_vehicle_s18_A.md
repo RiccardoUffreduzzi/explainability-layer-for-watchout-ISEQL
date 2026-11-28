@@ -25,7 +25,7 @@ The observation lasts at least 3 seconds, as the condition `(M1.et − M1.st) >=
 
 ## Method and provenance
 
-The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:02 to 0:07. Source of truth: contract 0f84ba238e678f41adcd312c1c0c68547373e5e68d7c9d846ba8f742dba2a779.
+The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:02 to 0:07. Source of truth: contract 05ec0ae61a63879ee3cf1a31e44cbbef2f340216672b9a65fd79a22833fc6b2c.
 
 ## Limits
 

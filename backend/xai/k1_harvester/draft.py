@@ -18,7 +18,7 @@ from xai.contract.model import (
     RuleRecord,
     Violation,
 )
-from xai.k1_harvester.checks.report import check_results, missing_fields, request_echo, sorted_notes
+from xai.k1_harvester.checks.report import check_results, missing_fields, sorted_notes
 from xai.k1_harvester.context import HarvestContext
 
 
@@ -48,8 +48,6 @@ class DraftBuilder:
             "glossary": [_data(g) for g in self.glossary],
         }
         report = HarvestReport(
-            request=request_echo(self.ctx),
-            row_match=self.ctx.row_match,
             checks=check_results(violations),
             missing_fields=missing_fields(data),
             notes=sorted_notes(self.notes),

@@ -19,7 +19,8 @@ ANALYSIS = "gemini_3_6_flash_qwen2_audio_s21"
 def _outcome() -> AnalysisOutcome:
     data = load_example(EXAMPLES_DIR / "handoff_s21_A.bozza.json")
     draft = load_draft(json.dumps(data, ensure_ascii=False))
-    row = data["harvest_report"]["request"]["row"]
+    record_id = data["event"]["source_ref"]["record_id"]
+    row = json.loads(record_id[record_id.index("/{") + 1 :])
     ev_id = draft.event.event_id
     failure = HarvestFailure.input(InputError.UNSUPPORTED_CONSTRUCT, "form F4")
     return AnalysisOutcome(

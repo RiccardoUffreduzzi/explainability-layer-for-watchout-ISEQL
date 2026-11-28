@@ -25,7 +25,7 @@ The two arguments of the same interval are different people (`M1.arg1≠M1.arg2`
 
 ## Method and provenance
 
-The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:00 to 0:05. Source of truth: contract 3fe58b3a51fe94424f9ec204c25e761fcea279e963be84dd9dd77e4a3b610101.
+The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:00 to 0:05. Source of truth: contract 9e74c977e890432835955bf847654021954874c46f64997f17e0d7da97b1eb08.
 
 ## Limits
 

@@ -10,7 +10,6 @@ from xai.contract.canonical import canonical_json
 from xai.contract.model import (
     CheckResult,
     OperatorParam,
-    RowMatch,
     TemporalOperatorNode,
     VlmDescription,
 )
@@ -148,9 +147,9 @@ def test_anchor_converted_pair_may_be_null(example: dict[str, Any]) -> None:
 def test_alias_class_is_written_back_as_class(example: dict[str, Any]) -> None:
     data = draft_to_data(from_json_data(ContractDraft, example))
 
-    for argument in data["event"]["arguments"]:
-        assert "class" in argument
-        assert "class_" not in argument
+    for entity in data["entities"]:
+        assert "class" in entity
+        assert "class_" not in entity
 
 
 def _described(data: dict[str, Any]) -> dict[str, Any]:
@@ -255,12 +254,12 @@ def test_numbers_are_not_read_from_text(example: dict[str, Any]) -> None:
         from_json_data(ContractDraft, data)
 
 
-@pytest.mark.parametrize("version", ["0.3.0", "0.3.0-k1"], ids=["no suffix", "the previous format"])
+@pytest.mark.parametrize("version", ["0.7.0", "0.6.0-k1"], ids=["no suffix", "the previous format"])
 def test_contract_version_is_the_current_one(example: dict[str, Any], version: str) -> None:
     data = copy.deepcopy(example)
     data["contract_meta"]["contract_version"] = version
 
-    assert CONTRACT_VERSION == "0.6.0-k1"
+    assert CONTRACT_VERSION == "0.7.0-k1"
     assert from_json_data(ContractDraft, example).contract_meta.contract_version == CONTRACT_VERSION
     with pytest.raises(ValidationError, match="contract_version"):
         from_json_data(ContractDraft, data)
@@ -281,15 +280,6 @@ def test_parameter_keeps_int_and_float_apart() -> None:
     assert param.model_dump(mode="json")["value"] == 2
     assert isinstance(param.value, int)
     assert isinstance(param.engine_value, float)
-
-
-@pytest.mark.parametrize(
-    ("rows_returned", "matches", "matched_index"),
-    [(0, 0, 0), (2, 0, 0), (2, 3, 0), (2, 1, 2)],
-)
-def test_row_match_must_point_to_a_returned_row(rows_returned: int, matches: int, matched_index: int) -> None:
-    with pytest.raises(ValidationError):
-        RowMatch(rows_returned=rows_returned, matches=matches, matched_index=matched_index)
 
 
 def test_check_result_passed_agrees_with_violations() -> None:

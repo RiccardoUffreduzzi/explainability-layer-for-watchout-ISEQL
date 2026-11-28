@@ -1,7 +1,7 @@
 {
   "$comment": "Caso golden, prodotto da K1 sul database di test (tests/support.py, build_fixture_db) come lo produce il batch di fine analisi: parametri di default della regola. Intervalli, partecipanti e riga sono reali (DB di ablation, scena 21); la regola è quella del seed. Il DB di ablation non ha la riga Analyses: SamplingRate=24, AudioWindow/AudioHop e provider sono ipotizzati. In produzione, senza la riga Analyses, K1 si ferma con ANALYSIS_NOT_FOUND. I testi della bozza sono in inglese.",
   "contract_meta": {
-    "contract_version": "0.6.0-k1",
+    "contract_version": "0.7.0-k1",
     "analysis_id": "gemini_3_6_flash_qwen2_audio_s21",
     "source_snapshot": {
       "extracted_at": "2026-10-06T20:00:00Z"
@@ -102,21 +102,15 @@
     "arguments": [
       {
         "role": "M1.arg1",
-        "class": "person",
-        "entity_id": "ent_3",
-        "column": "M1_person"
+        "entity_id": "ent_3"
       },
       {
         "role": "M2.arg1",
-        "class": "person",
-        "entity_id": "ent_5",
-        "column": "M2_person"
+        "entity_id": "ent_5"
       },
       {
         "role": "M1.arg2",
-        "class": "object",
-        "entity_id": "ent_4",
-        "column": "M1_object"
+        "entity_id": "ent_4"
       }
     ],
     "modality_rules": {
@@ -125,28 +119,11 @@
       },
       "audio": null
     },
-    "modality_detections": [
-      {
-        "modality": "visual",
-        "interval": {
-          "start_frame": 24,
-          "end_frame": 192,
-          "start_s": 1.0,
-          "end_s": 8.0,
-          "read_as": "seconds"
-        },
-        "source_ref": {
-          "stage": "iseql",
-          "record_id": "detection/handoff/A@gemini_3_6_flash_qwen2_audio_s21/{\"M1.st\":1.0,\"M1_object\":4,\"M1_person\":3,\"M2.et\":8.0,\"M2_person\":5}",
-          "mode": "read"
-        }
-      }
-    ],
+    "modality_detections": [],
     "key_frame": {
       "keyframe_id": "kf_108",
       "frame_index": 108,
       "t_s": 4.5,
-      "selection": "gui_preview_midpoint",
       "frame_image_ref": {
         "video_path": "/videos/gemini_3_6_flash_qwen2_audio_s21.mp4",
         "source_ref": {
@@ -181,7 +158,6 @@
       "record_id": "EventSpec/handoff/A",
       "mode": "read"
     },
-    "model_form": "F2",
     "projection": [
       "M1.arg1",
       "M2.arg1",
@@ -521,7 +497,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s1",
@@ -564,7 +539,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s1",
@@ -678,24 +652,6 @@
     }
   ],
   "harvest_report": {
-    "request": {
-      "analysis_id": "gemini_3_6_flash_qwen2_audio_s21",
-      "event_type": "handoff",
-      "condition": "A",
-      "params": "defaults",
-      "row": {
-        "M1_person": 3,
-        "M2_person": 5,
-        "M1_object": 4,
-        "M1.st": 1.0,
-        "M2.et": 8.0
-      }
-    },
-    "row_match": {
-      "rows_returned": 1,
-      "matches": 1,
-      "matched_index": 0
-    },
     "checks": [
       {
         "name": "completeness",

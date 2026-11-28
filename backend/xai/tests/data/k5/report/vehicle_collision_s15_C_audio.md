@@ -34,7 +34,7 @@ The event was detected by both video and audio, in the same time interval. The a
 
 ## Method and provenance
 
-The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: multimodal. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:00 to 0:05 and M2 as the interval from 0:02.5 to 0:07.5. Source of truth: contract d0b671a741d9b34e15e85aa738714df9b3c81b4901b5a0e14467649a22eb31e5.
+The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: multimodal. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:00 to 0:05 and M2 as the interval from 0:02.5 to 0:07.5. Source of truth: contract d4c247576091938435349539f64cd062d4329cf87d2087d9cd54e4a0bbd04b42.
 
 ## Limits
 

@@ -5,6 +5,8 @@ calls it, because the rule and evidence sections need the row's branches too.
 ``ModalityHarvester`` writes the section.
 """
 
+from collections.abc import Iterator
+
 from xai.contract.ids import canonical_row
 from xai.contract.model import (
     Argument,
@@ -15,7 +17,6 @@ from xai.contract.model import (
     ModalityRules,
     Note,
     OriginBasis,
-    OriginMatch,
     RuleRef,
 )
 from xai.contract.primitives import SourceRef, Stage, Unavailable
@@ -24,7 +25,6 @@ from xai.k1_harvester.context import (
     MODALITY_CONDITIONS,
     AnalysisReadings,
     HarvestContext,
-    OriginMatchRow,
     RowOrigin,
 )
 from xai.k1_harvester.keyframe import harvest_key_frame
@@ -33,9 +33,6 @@ from xai.k1_harvester.result import HarvestFailure
 from xai.k1_harvester.rows import class_id, extent_anchor, row_branches, row_columns
 
 CONDITION_MODALITY: dict[Condition, Modality] = {"A": "visual", "B": "audio"}
-
-LINEAGE_METHOD = "engine_lineage"
-"""``origin_basis.method``: the witnesses of the row in WatchOut's lineage query."""
 
 TABLE_MODALITY: dict[str, Modality] = {"VisualPerInterval": "visual", "AudioPerInterval": "audio"}
 
@@ -50,8 +47,8 @@ def row_source(detection: DetectionRecord, row: DetectedRow) -> SourceRef:
 def resolve_origin(readings: AnalysisReadings, detection: DetectionRecord, row: DetectedRow) -> RowOrigin:
     """Modality and branches of the row, read from its witnesses.
 
-    A condition C row is also matched with the rows of Evento_A and Evento_B that the
-    same interval rows produce
+    For a condition C row also the detections of Evento_A and Evento_B of the event, which the
+    modality check of K2 compares.
     """
     rule = detection.rule
     absent = tuple(
@@ -64,25 +61,16 @@ def resolve_origin(readings: AnalysisReadings, detection: DetectionRecord, row: 
         return RowOrigin(
             modality=CONDITION_MODALITY[rule.condition],
             branches=branches,
-            modality_sets=(detection,),
+            modality_sets=(),
             absent_modalities=absent,
         )
     modalities = {TABLE_MODALITY[i.table] for w in row.witnesses for i in w.intervals}
     present = [m for m in MODALITY_CONDITIONS if m not in absent]
-    sets = tuple(_modality_detection(readings, rule.event_type, m) for m in present)
-    produced_by = {w.keys for w in row.witnesses}
-    matched = tuple(
-        OriginMatchRow(modality=modality, detection=detection, row=other)
-        for modality, detection in zip(present, sets, strict=True)
-        for other in detection.rows
-        if any(w.keys in produced_by for w in other.witnesses)
-    )
     return RowOrigin(
         modality="both" if len(modalities) == 2 else modalities.pop(),
         branches=branches,
-        modality_sets=sets,
+        modality_sets=tuple(_modality_detection(readings, rule.event_type, m) for m in present),
         absent_modalities=absent,
-        matched=matched,
     )
 
 
@@ -90,6 +78,33 @@ def _modality_detection(readings: AnalysisReadings, event_type: str, modality: M
     rule = readings.rule(event_type, MODALITY_CONDITIONS[modality])
     assert rule is not None
     return readings.detection(rule)
+
+
+def argument_classes(ctx: HarvestContext) -> dict[int, str]:
+    """ClassID -> class of each entity of the row, as the witness or else the plan names it."""
+    branch = ctx.origin.branches[0].name
+    return {
+        entity: _argument_class(ctx, branch, role) or _named_class(ctx, column)
+        for role, entity, column in _argument_columns(ctx)
+    }
+
+
+def _argument_columns(ctx: HarvestContext) -> Iterator[tuple[str, int, ResultColumn]]:
+    """``(field, ClassID, column)`` of each argument column of the row that holds an entity.
+
+    The field is the one of the row's branch that fills the column, e.g. ``M1.arg1``.
+    """
+    branch = ctx.origin.branches[0]
+    for column in ctx.row_columns.columns:
+        if not column.kind.startswith("arg"):
+            continue
+        entity = class_id(ctx.row.values.get(column.label))
+        if entity is None:
+            continue
+        role = column.fields.get(branch.name)
+        if role is None:
+            raise EngineError(f"{ctx.rule.ref}: column {column.label} has no field in branch {branch.name}")
+        yield role, entity, column
 
 
 def _argument_class(ctx: HarvestContext, branch: str, field: str) -> str | None:
@@ -130,14 +145,7 @@ class ModalityHarvester:
 
         origin_basis = None
         if ctx.condition == "C":
-            origin_basis = OriginBasis(
-                branch=", ".join(b.name for b in origin.branches),
-                matched=[
-                    OriginMatch(modality=m.modality, source_ref=row_source(m.detection, m.row))
-                    for m in origin.matched
-                ],
-                method=LINEAGE_METHOD,
-            )
+            origin_basis = OriginBasis(branch=", ".join(b.name for b in origin.branches))
 
         event = EventRecord(
             event_id=ctx.event_id,
@@ -158,28 +166,7 @@ class ModalityHarvester:
     @staticmethod
     def _arguments(ctx: HarvestContext) -> list[Argument]:
         """The argument columns of the row, each with the field of the row's branch that fills it."""
-        branch = ctx.origin.branches[0]
-        arguments = []
-        for column in ctx.row_columns.columns:
-            if not column.kind.startswith("arg"):
-                continue
-            entity = class_id(ctx.row.values.get(column.label))
-            if entity is None:
-                continue
-            role = column.fields.get(branch.name)
-            if role is None:
-                raise EngineError(
-                    f"{ctx.rule.ref}: column {column.label} has no field in branch {branch.name}"
-                )
-            arguments.append(
-                Argument(
-                    role=role,
-                    class_=_argument_class(ctx, branch.name, role) or _named_class(ctx, column),
-                    entity_id=f"ent_{entity}",
-                    column=column.label,
-                )
-            )
-        return arguments
+        return [Argument(role=role, entity_id=f"ent_{entity}") for role, entity, _ in _argument_columns(ctx)]
 
     @staticmethod
     def _detections(ctx: HarvestContext) -> list[ModalityDetection]:

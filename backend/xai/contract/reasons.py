@@ -30,9 +30,6 @@ class Reason(str, Enum):
     GLOSSARY_DEFINITION_NOT_IN_SYSTEM = "glossary_definition_not_in_system"
     """The term has no definition in the system nor in ``glossary.yaml``."""
 
-    CONFLICTING_RECORDS = "conflicting_records"
-    """Two WatchOut sources give different values for the same field."""
-
     ENTITY_NOT_DESCRIBED = "entity_not_described"
     """``VisualPerFrame`` does not describe the entity in the analysis: its ID comes from the Re-ID memory."""
 

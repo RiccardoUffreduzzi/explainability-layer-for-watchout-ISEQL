@@ -1,7 +1,7 @@
 {
   "report_meta": {
     "attempts": 1,
-    "contract_hash": "603fe8ccb66ed03c5ae49390413c38fc4f0ad0233a78b537d7a4cc2b8c0fad7f",
+    "contract_hash": "6216b1d7b506487c9f801c8562e9bc582295b05a74898a6e03f03f4405bcbd35",
     "event_id": "ev_14cb6286bf2e",
     "key_frame_images": true,
     "label": "vehicle_collision",
@@ -12,7 +12,7 @@
       "temperature": 0.0
     },
     "model_id": "vehicle_collision/C",
-    "plan_hash": "4da3ca657720a45702e99e9a98750d3632944d23470d53702ac963af636e088f",
+    "plan_hash": "d82f0fa4bebfe6e90f08c187ef0d26180c780e0689b1f0dc6c6c9fe7db32a1f2",
     "prompt_version": "report1@ef0dcde0e1f9",
     "report": 1,
     "report_version": "0.3.0-k5",
@@ -443,13 +443,13 @@
           "step_ids": [
             "s_prov_contract_hash"
           ],
-          "text": "Source of truth: contract 603fe8ccb66ed03c5ae49390413c38fc4f0ad0233a78b537d7a4cc2b8c0fad7f.",
+          "text": "Source of truth: contract 6216b1d7b506487c9f801c8562e9bc582295b05a74898a6e03f03f4405bcbd35.",
           "values": [
             {
               "form": "plain",
               "name": "contract_hash",
               "ref": "#/contract_meta/contract_hash",
-              "text": "603fe8ccb66ed03c5ae49390413c38fc4f0ad0233a78b537d7a4cc2b8c0fad7f"
+              "text": "6216b1d7b506487c9f801c8562e9bc582295b05a74898a6e03f03f4405bcbd35"
             }
           ]
         }

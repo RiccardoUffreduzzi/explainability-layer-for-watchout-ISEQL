@@ -1,27 +1,16 @@
-"""``harvest_report``: request, row match, checks, missing fields and notes."""
+"""``harvest_report``: checks, missing fields and notes."""
 
 from collections.abc import Sequence
 from typing import Any
 
-from xai.contract.model import CheckResult, MissingField, Note, RequestEcho, Violation
+from xai.contract.model import CheckResult, MissingField, Note, Violation
 from xai.contract.reasons import CheckName, NoteCode, Reason
 from xai.k1_harvester.checks.paths import Path, pattern, records
-from xai.k1_harvester.context import HarvestContext
 
 SECTIONS = ("contract_meta", "event", "rule", "entities", "intervals", "glossary")
 """Order of ``missing_fields``: the sections of the draft."""
 
 NOTE_ORDER = list(NoteCode)
-
-
-def request_echo(ctx: HarvestContext) -> RequestEcho:
-    return RequestEcho(
-        analysis_id=ctx.request.analysis_id,
-        event_type=ctx.request.event_type,
-        condition=ctx.condition,
-        params=ctx.request.params,
-        row=dict(ctx.request.row),
-    )
 
 
 def check_results(violations: Sequence[Violation]) -> list[CheckResult]:

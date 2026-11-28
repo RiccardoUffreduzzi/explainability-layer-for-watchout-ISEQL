@@ -106,28 +106,19 @@
     },
     "Argument": {
       "additionalProperties": false,
+      "description": "An entity of the detection row; its class is the one of ``entities``.",
       "properties": {
         "role": {
           "minLength": 1,
           "type": "string"
         },
-        "class": {
-          "minLength": 1,
-          "type": "string"
-        },
         "entity_id": {
           "$ref": "#/$defs/EntityId"
-        },
-        "column": {
-          "minLength": 1,
-          "type": "string"
         }
       },
       "required": [
         "role",
-        "class",
-        "entity_id",
-        "column"
+        "entity_id"
       ],
       "title": "Argument",
       "type": "object"
@@ -311,7 +302,7 @@
       "additionalProperties": false,
       "properties": {
         "contract_version": {
-          "const": "0.6.0-k1",
+          "const": "0.7.0-k1",
           "type": "string"
         },
         "analysis_id": {
@@ -728,12 +719,6 @@
     "HarvestReport": {
       "additionalProperties": false,
       "properties": {
-        "request": {
-          "$ref": "#/$defs/RequestEcho"
-        },
-        "row_match": {
-          "$ref": "#/$defs/RowMatch"
-        },
         "checks": {
           "items": {
             "$ref": "#/$defs/CheckResult"
@@ -754,8 +739,6 @@
         }
       },
       "required": [
-        "request",
-        "row_match",
         "checks",
         "missing_fields",
         "notes"
@@ -902,9 +885,6 @@
             }
           ]
         },
-        "used_by_rule": {
-          "type": "boolean"
-        },
         "bindings": {
           "items": {
             "$ref": "#/$defs/IntervalBinding"
@@ -930,7 +910,6 @@
         "args_ordered",
         "anchor",
         "confidence",
-        "used_by_rule",
         "bindings",
         "source_ref"
       ],
@@ -958,10 +937,6 @@
             }
           ]
         },
-        "selection": {
-          "const": "gui_preview_midpoint",
-          "type": "string"
-        },
         "frame_image_ref": {
           "anyOf": [
             {
@@ -983,7 +958,6 @@
         "keyframe_id",
         "frame_index",
         "t_s",
-        "selection",
         "frame_image_ref",
         "source_ref"
       ],
@@ -1062,7 +1036,7 @@
     },
     "ModalityDetection": {
       "additionalProperties": false,
-      "description": "A row of Evento_A or Evento_B of the same event type in the same analysis.",
+      "description": "A row of Evento_A or Evento_B of the same event type in the same analysis (condition C).",
       "properties": {
         "modality": {
           "enum": [
@@ -1265,50 +1239,17 @@
     },
     "OriginBasis": {
       "additionalProperties": false,
-      "description": "Which branch and which modality rows decided ``modality_origin`` of a C row.",
+      "description": "Which branches of a C row have a witness in WatchOut's lineage.",
       "properties": {
         "branch": {
           "minLength": 1,
           "type": "string"
-        },
-        "matched": {
-          "items": {
-            "$ref": "#/$defs/OriginMatch"
-          },
-          "type": "array"
-        },
-        "method": {
-          "minLength": 1,
-          "type": "string"
         }
       },
       "required": [
-        "branch",
-        "matched",
-        "method"
+        "branch"
       ],
       "title": "OriginBasis",
-      "type": "object"
-    },
-    "OriginMatch": {
-      "additionalProperties": false,
-      "properties": {
-        "modality": {
-          "enum": [
-            "visual",
-            "audio"
-          ],
-          "type": "string"
-        },
-        "source_ref": {
-          "$ref": "#/$defs/SourceRef"
-        }
-      },
-      "required": [
-        "modality",
-        "source_ref"
-      ],
-      "title": "OriginMatch",
       "type": "object"
     },
     "ParameterReading": {
@@ -1508,7 +1449,6 @@
         "analysis_record_missing",
         "modality_rule_absent",
         "glossary_definition_not_in_system",
-        "conflicting_records",
         "entity_not_described"
       ],
       "title": "Reason",
@@ -1585,64 +1525,6 @@
       "title": "ReinforcementStatus",
       "type": "string"
     },
-    "RequestEcho": {
-      "additionalProperties": false,
-      "description": "The request the draft answers.",
-      "properties": {
-        "analysis_id": {
-          "minLength": 1,
-          "type": "string"
-        },
-        "event_type": {
-          "minLength": 1,
-          "type": "string"
-        },
-        "condition": {
-          "enum": [
-            "A",
-            "B",
-            "C"
-          ],
-          "type": "string"
-        },
-        "params": {
-          "enum": [
-            "auto",
-            "saved",
-            "defaults"
-          ],
-          "type": "string"
-        },
-        "row": {
-          "additionalProperties": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "propertyNames": {
-            "minLength": 1
-          },
-          "type": "object"
-        }
-      },
-      "required": [
-        "analysis_id",
-        "event_type",
-        "condition",
-        "params",
-        "row"
-      ],
-      "title": "RequestEcho",
-      "type": "object"
-    },
     "RequestSource": {
       "additionalProperties": false,
       "description": "A value taken from the harvest request (e.g. ``detection_mode`` from ``condition``).",
@@ -1667,31 +1549,6 @@
       "title": "RequestSource",
       "type": "object"
     },
-    "RowMatch": {
-      "additionalProperties": false,
-      "description": "How the request's row was found among the rows of the detection.\n\n``matches <= rows_returned`` and ``matched_index < rows_returned`` compare two\nfields, which JSON Schema cannot express: only the model checks them.",
-      "properties": {
-        "rows_returned": {
-          "exclusiveMinimum": 0,
-          "type": "integer"
-        },
-        "matches": {
-          "exclusiveMinimum": 0,
-          "type": "integer"
-        },
-        "matched_index": {
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "rows_returned",
-        "matches",
-        "matched_index"
-      ],
-      "title": "RowMatch",
-      "type": "object"
-    },
     "RuleRecord": {
       "additionalProperties": false,
       "properties": {
@@ -1705,14 +1562,6 @@
         },
         "structure_ref": {
           "$ref": "#/$defs/SourceRef"
-        },
-        "model_form": {
-          "enum": [
-            "F1",
-            "F2",
-            "F3"
-          ],
-          "type": "string"
         },
         "projection": {
           "items": {
@@ -1770,7 +1619,6 @@
         "expression",
         "expression_saved",
         "structure_ref",
-        "model_form",
         "projection",
         "constraints"
       ],
@@ -2132,10 +1980,8 @@
     "Stage": {
       "description": "WatchOut stage a ``SourceRef`` points to.\n\n``config`` is ``Analyses`` or ``AppConfig``; ``code`` is a value of WatchOut's code,\nread through the method that returns it, or an entry of ``glossary.yaml``.",
       "enum": [
-        "sampling",
         "vlm",
         "reid",
-        "Λ",
         "iad",
         "audio",
         "iseql",

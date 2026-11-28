@@ -1,7 +1,7 @@
 {
   "$comment": "Caso golden: stessa regola di vehicle_collision_s15_C_audio, riga di origine visiva (veicolo 12); le colonne di C hanno etichette fuorvianti (c_labels_by_kind). Prodotta da K1 sul database di test (tests/support.py, build_fixture_db) con i parametri di default della regola. Intervalli, partecipanti e riga sono reali (DB di ablation, scena 15); la regola è quella del seed. Il DB di ablation non ha la riga Analyses: SamplingRate=24, AudioWindow/AudioHop e provider sono ipotizzati. I testi della bozza sono in inglese.",
   "contract_meta": {
-    "contract_version": "0.6.0-k1",
+    "contract_version": "0.7.0-k1",
     "analysis_id": "gemini_3_6_flash_qwen2_audio_s15",
     "source_snapshot": {
       "extracted_at": "2026-10-06T20:00:00Z"
@@ -93,18 +93,7 @@
     "label": "vehicle_collision",
     "modality_origin": "visual",
     "origin_basis": {
-      "branch": "s2",
-      "matched": [
-        {
-          "modality": "visual",
-          "source_ref": {
-            "stage": "iseql",
-            "record_id": "detection/vehicle_collision/A@gemini_3_6_flash_qwen2_audio_s15/{\"M1.et\":10.0,\"M1.st\":6.0,\"M1_vehicle\":12}",
-            "mode": "read"
-          }
-        }
-      ],
-      "method": "engine_lineage"
+      "branch": "s2"
     },
     "interval": {
       "start_frame": 144,
@@ -116,9 +105,7 @@
     "arguments": [
       {
         "role": "M1.arg1",
-        "class": "vehicle",
-        "entity_id": "ent_12",
-        "column": "M1_vehicle"
+        "entity_id": "ent_12"
       }
     ],
     "modality_rules": {
@@ -195,7 +182,6 @@
       "keyframe_id": "kf_192",
       "frame_index": 192,
       "t_s": 8.0,
-      "selection": "gui_preview_midpoint",
       "frame_image_ref": {
         "video_path": "/videos/gemini_3_6_flash_qwen2_audio_s15.mp4",
         "source_ref": {
@@ -224,7 +210,6 @@
       "record_id": "EventSpec/vehicle_collision/C",
       "mode": "read"
     },
-    "model_form": "F2",
     "projection": [
       "M1.arg1",
       "M1.st",
@@ -514,7 +499,6 @@
         "read_as": "frames"
       },
       "confidence": null,
-      "used_by_rule": true,
       "bindings": [
         {
           "branch": "s2",
@@ -680,22 +664,6 @@
     }
   ],
   "harvest_report": {
-    "request": {
-      "analysis_id": "gemini_3_6_flash_qwen2_audio_s15",
-      "event_type": "vehicle_collision",
-      "condition": "C",
-      "params": "defaults",
-      "row": {
-        "M1_vehicle": 12.0,
-        "M1.st": 6.0,
-        "M2.et": 10.0
-      }
-    },
-    "row_match": {
-      "rows_returned": 4,
-      "matches": 1,
-      "matched_index": 3
-    },
     "checks": [
       {
         "name": "completeness",

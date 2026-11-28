@@ -27,7 +27,7 @@ The first carrying ends before the second one starts: operator `Bef(δ:∞; ζ:<
 
 ## Method and provenance
 
-The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:01 to 0:04 and M2 as the interval from 0:05 to 0:08. Source of truth: contract adc57decea370104d511441c3fedc8ad203b32af4777e961cc99b72292ee6eb4.
+The video was sampled at 1.0 Hz: one frame in every 24 of a 24 fps video. Detections of the same relation at most 2 s apart were merged into one interval. The video model ran with temperature 0.0 and seed 42. Detection mode: visual. Rule parameters: rule defaults. WatchOut's lineage of this detection records M1 as the interval from 0:01 to 0:04 and M2 as the interval from 0:05 to 0:08. Source of truth: contract 5488b4bd7f23b4ee4903ccff1c9e2724afdccb5cd778d0d777281126e1c51b14.
 
 ## Limits
 
